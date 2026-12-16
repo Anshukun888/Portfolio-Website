@@ -4,10 +4,8 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const MOVES = {
   // a heading stands up from the floor
   'main h2': { to: 0.82, at: '50% 100%', fn: q => `perspective(900px) rotateX(${62 * q}deg)` },
-  // project pictures swing in like doors, from alternating sides
-  '.item-pic': { to: 0.5, at: i => (i % 2 ? '100% 50%' : '0% 50%'), fn: (q, i) => `perspective(1400px) translateZ(${-140 * q}px) rotateY(${(i % 2 ? -1 : 1) * 48 * q}deg)` },
   // service pictures open like a laptop
-  '.half-pic img': { to: 0.5, at: '50% 100%', fn: q => `perspective(1300px) rotateX(${-58 * q}deg)` },
+  '.half-pic img, .film': { to: 0.5, at: '50% 100%', fn: q => `perspective(1300px) rotateX(${-58 * q}deg)` },
   // the blocks of each step fall into place, one after another
   '.stack i': { to: 0.5, at: '50% 50%', late: i => i * 0.045, fn: (q, i) => `perspective(700px) translateY(${-Math.min(56, innerWidth * 0.05) * q}px) rotateX(${200 * q}deg) rotateZ(${(i % 2 ? -1 : 1) * 70 * q}deg)` },
   // the portrait turns towards you, and I stand in front of my card
@@ -57,10 +55,9 @@ export function startMotion(reduced) {
   for (const [select, m] of Object.entries(MOVES)) {
     document.querySelectorAll(select).forEach(el => {
       const i = [...el.parentElement.children].indexOf(el);
-      const n = select === '.item-pic' ? [...document.querySelectorAll('.item')].indexOf(el.parentElement) : i;
-      el.style.transformOrigin = typeof m.at === 'function' ? m.at(n) : m.at;
+      el.style.transformOrigin = typeof m.at === 'function' ? m.at(i) : m.at;
       const step = select === '.stack i' ? [...document.querySelectorAll('.steps li')].indexOf(el.closest('li')) : 0;
-      list.push({ el, m, i: n, q: 0, was: 0, fresh: true, late: m.late ? m.late(n + step) : 0, foot: select === '.stack i' });
+      list.push({ el, m, i, q: 0, was: 0, fresh: true, late: m.late ? m.late(i + step) : 0, foot: select === '.stack i' });
     });
   }
   collect();

@@ -222,7 +222,10 @@ html:not(.js) .js-only { display: none !important; }
 .half-pic { background: var(--cream); padding-block: clamp(1.5rem, 3vw, 3rem); display: flex; align-items: center; }
 .half-web .half-pic { padding-right: clamp(1.5rem, 3vw, 3rem); }
 .half-data .half-pic { padding-left: clamp(1.5rem, 3vw, 3rem); }
-.half-pic img { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: left top; }
+.half-pic img, .film video { width: 100%; height: auto; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: left top; display: block; }
+.film { position: relative; width: 100%; }
+.film .round { position: absolute; right: 0.9rem; bottom: 0.9rem; background: var(--white); }
+.film .round:hover { background: var(--stage-700); }
 .half-text { max-width: 34rem; }
 .half-web .half-text { max-width: none; margin-left: max(var(--gutter), calc((100vw - var(--wide)) / 2)); }
 .half-data .half-text { margin-right: var(--gutter); }
@@ -251,6 +254,24 @@ main > section:not(.dive) { overflow-x: clip; } /* pictures that turn may not wi
 .item-one { font-size: 1.1875rem; line-height: 1.45; }
 .tools { border-top: 1px solid var(--line); padding-top: 0.8rem; width: 100%; }
 .item-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 0.3rem; }
+
+/* With JavaScript the list is a half circle in 3D (js/work.js). All projects share one grid cell */
+.js .items { gap: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); perspective: 1500px; perspective-origin: 50% 35%; touch-action: pan-y; --pic: min(60%, calc((100svh - 30.5rem) * 1.7)); }
+.js .item, .js .item:nth-child(even) { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; row-gap: 5.5rem; transform-style: preserve-3d; pointer-events: none; }
+.js .item .item-pic, .js .item:nth-child(even) .item-pic { grid-area: 1 / 1; justify-self: center; width: var(--pic); min-width: 30rem; position: relative; cursor: pointer; pointer-events: auto; border-radius: 6px; box-shadow: 0 1.5rem 2.5rem -1.2rem rgb(58 10 20 / 0.4); will-change: transform; user-select: none; -webkit-user-select: none; }
+.js .item-pic img { aspect-ratio: 1.7; object-fit: cover; object-position: left top; border-radius: 6px; }
+.js .item-pic::after { content: ""; position: absolute; inset: 0; border-radius: 6px; background: var(--cream); opacity: var(--shade, 0); }
+.js .item .item-text, .js .item:nth-child(even) .item-text { grid-area: 2 / 1; align-self: start; justify-self: center; width: min(62rem, 100%); grid-template-columns: 1fr 1fr; gap: 0.5rem 3rem; align-items: start; pointer-events: auto; }
+.js .item-text .tag { grid-area: 1 / 1; }
+.js .item-text h3 { grid-area: 2 / 1; }
+.js .item-text .item-links { grid-area: 3 / 1 / span 2; }
+.js .item-text .item-one { grid-area: 1 / 2 / span 2; }
+.js .item-text .item-one + .small { grid-column: 2; grid-row: 3; }
+.js .item-text .tools { grid-column: 2; grid-row: 4; border: 0; padding: 0; }
+@media (min-width: 768px) { .js .work { padding-block: clamp(2.5rem, 6svh, 5rem); } }
+.work-controls { display: flex; align-items: center; justify-content: center; gap: 0.9rem; position: absolute; z-index: 30; left: 50%; translate: -50% 0; top: calc(var(--under, 0px) + 1.25rem); }
+#work-show { position: relative; }
+.work-count { font: 700 1.25rem/1 var(--display); font-variant-numeric: tabular-nums; min-width: 3.2rem; }
 
 /* Project details */
 .details { width: min(72rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 6px; color: var(--wine-ink); background: var(--white); }
@@ -438,6 +459,10 @@ html:not(.js) .details [data-close] { display: none; }
   .filters { display: flex; width: 100%; }
   .filters button { flex: 1 1 auto; padding-inline: 0.5rem; }
   .item { grid-template-columns: 1fr; row-gap: 1.25rem; }
+  .js .items { perspective: 900px; margin-top: 2rem; }
+  .js .item .item-pic, .js .item:nth-child(even) .item-pic { width: 84%; min-width: 0; }
+  .js .item .item-text, .js .item:nth-child(even) .item-text { grid-template-columns: 1fr; gap: 0.6rem; }
+  .js .item-text > * { grid-area: auto !important; }
   .item .item-pic, .item:nth-child(even) .item-pic, .item .item-text, .item:nth-child(even) .item-text { grid-column: 1; grid-row: auto; }
   .details-words { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 2rem; }

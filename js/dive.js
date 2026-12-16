@@ -280,8 +280,8 @@ export function startDive({ reduced, openDetails }) {
     e.preventDefault();
   });
   // Reading or using a control should not be interrupted by the next project
-  for (const el of [about, ticket, screen]) {
-    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold = true; });
+  for (const el of [about, ticket]) {
+    el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hold = true; });
     el.addEventListener('pointerleave', () => { hold = false; });
   }
   show.addEventListener('focusin', e => { if (e.target !== show && e.target.matches(':focus-visible')) hold = true; });

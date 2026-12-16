@@ -36,15 +36,17 @@ Funnel Display for headings and large facts, Funnel Sans for everything else. Bo
 
 - Left aligned on 12 columns, 84rem wide, `--gutter` at the sides, `--section` between sections
 - Square shapes, like the cubes: 4px corners on controls, 6px on large panels. No shadows on the page
-- Each section has its own layout: services run off both sides of the screen, the process stacks up, work is a list with pictures on alternating sides, awards are one row
+- Each section has its own layout: services run off both sides of the screen, the process stacks up, work is a half circle of pictures, awards are one row
 - Breakpoints: 1023, 899 upright (hero stacks: name, Anshu, words), 767 (phone), 420, 374
 
 ## Motion
 
 - The hero opens once: tags drop, the name rises, the handwriting writes itself, the badge swings. The heading and buttons never wait for it
 - The cubes in Services play once, when they come into view: cloud, website, chart. Then they stop
-- The dive and the laptop are described below. The laptop is the only slider on the page
-- `js/motion.js` ties the rest to the scroll, and each kind of thing has its own move: headings stand up, project pictures swing like doors, service pictures open like a lid, the step blocks fall, the portrait turns, certificates hang down, the form gets up. Everything lies flat before it is read, and nothing starts hidden
+- The dive and the laptop are described below
+- "My work" (`js/work.js`) moves to the next project every 5.5 seconds. It waits while the mouse moves over the text or buttons, with keyboard focus, and after the pause button. Without JavaScript it is a plain list
+- The recording of the LeakGuard home page (`js/film.js`) loads when Services comes near and plays only while it can be seen
+- `js/motion.js` ties the rest to the scroll, and each kind of thing has its own move: headings stand up, service pictures open like a lid, the step blocks fall, the portrait turns, certificates hang down, the form gets up. Everything lies flat before it is read, and nothing starts hidden
 - `prefers-reduced-motion`: no animation, the laptop view comes at once, videos wait for a tap
 - A reload starts at the top. The back button returns to the old place (script in the head of `index.html`)
 
@@ -52,7 +54,7 @@ Funnel Display for headings and large facts, Funnel Sans for everything else. Bo
 
 - One clock, 0 to 1.75 s, decides everything, so the dive can turn back at any moment. It starts after 6% of a screen height and goes back at the top. The page always scrolls freely: nothing blocks the wheel or a vertical swipe
 - At 0.45 s the laptop in the photo is swapped for the 3D one. The 3D camera was matched to `anshu-cut-full.webp`. If that picture changes, measure `HELD` and `TONE` in `laptop.js` again
-- When a video ends, the laptop turns once and the next project plays. It waits while the mouse is on the text, the ticket or the screen, while a control has keyboard focus, and after the pause button
+- When a video ends, the laptop turns once and the next project plays. It waits while the mouse moves over the text or the ticket, while a control has keyboard focus, and after the pause button
 - Only one video plays at a time, and none off screen
 - `assets/hero/studio-light.webp` is the light on the metal, worked out once. Doing that in the browser froze the page for 1.5 seconds
 - Without WebGL, `assets/hero/laptop.webp` takes the place of the 3D laptop

@@ -1,5 +1,7 @@
 import { startDive } from './dive.js';
 import { startMotion } from './motion.js';
+import { startWork } from './work.js';
+import { startFilm } from './film.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -27,12 +29,15 @@ function openDetails(id) {
 $$('[data-details]').forEach(b => b.addEventListener('click', () => openDetails(b.dataset.details)));
 startDive({ reduced, openDetails });
 startMotion(reduced);
+startFilm(reduced);
 
-// ---- Work list ---------------------------------------------------------------
-const items = $$('.item');
+// ---- Work slider ---------------------------------------------------------------
+const work = startWork({ reduced, openDetails });
+const named = document.getElementById(location.hash.slice(1));
+if (named?.matches('.item')) work.show(named);
 $$('[data-filter]').forEach(b => b.addEventListener('click', () => {
   $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  items.forEach(s => { s.hidden = b.dataset.filter !== 'all' && s.dataset.cat !== b.dataset.filter; });
+  work.filter(b.dataset.filter);
 }));
 
 // ---- Links inside the page: no # in the address, so a reload starts at the top ----
@@ -42,6 +47,7 @@ document.addEventListener('click', e => {
   const to = document.getElementById(a.hash.slice(1));
   if (!to) return;
   e.preventDefault();
+  if (to.matches('.item') && !work.show(to)) { $('[data-filter="all"]').click(); work.show(to); }
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   if (!to.matches('a, button, input')) to.tabIndex = -1;
   to.focus({ preventScroll: true });

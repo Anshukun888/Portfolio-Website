@@ -148,13 +148,20 @@
       <div class="wrap work-head">
         <div>
           <h2 id="work-title">My work</h2>
-          <p>All five projects in one list. I built each one myself, for college or on my own.</p>
+          <p>Five projects. I built each one myself, for college or on my own.</p>
         </div>
         <div class="filters js-only" role="group" aria-label="Show">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="web" aria-pressed="false">Websites and apps</button>
           <button type="button" data-filter="data" aria-pressed="false">Data</button>
         </div>
+      </div>
+      <div id="work-show">
+      <div class="work-controls js-only" role="group" aria-label="Change project">
+        <button class="round" id="work-prev" type="button" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+        <button class="round small-round" id="work-pause" type="button" aria-label="Stop the projects from moving"><svg class="icon i-stop" aria-hidden="true"><use href="#i-pause"></use></svg><svg class="icon i-go" aria-hidden="true"><use href="#i-play"></use></svg></button>
+        <button class="round" id="work-next" type="button" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+        <p class="work-count" id="work-count" aria-hidden="true">1 / 5</p>
       </div>
       <ul class="wrap items">
         <li class="item" id="project-leakguard" data-cat="web">
@@ -213,6 +220,8 @@
           </div>
         </li>
       </ul>
+      <p class="sr-only" id="work-status" role="status"></p>
+      </div>
     </section>
 
     <section class="services" id="services" aria-labelledby="services-title">
@@ -236,7 +245,12 @@
       </div>
       <div class="halves">
         <div class="half half-web">
-          <div class="half-pic"><img src="assets/work/leakguard-landing-full.webp" srcset="assets/work/leakguard-landing-720.webp 720w, assets/work/leakguard-landing-full.webp 1400w" sizes="(min-width: 768px) 46vw, 94vw" width="1400" height="875" alt="Home page of LeakGuard, a web app I built" loading="lazy" decoding="async"></div>
+          <div class="half-pic">
+            <div class="film">
+              <video width="1280" height="752" muted loop playsinline preload="none" poster="assets/screens/leakguard-landing.webp" src="assets/screens/leakguard-landing.mp4" role="img" aria-label="Recording of the LeakGuard home page, a web app I built: it scrolls down past the timeline, the reminder cards and the price table"></video>
+              <button class="round small-round js-only" type="button" aria-label="Pause the recording of LeakGuard"><svg class="icon i-stop" aria-hidden="true"><use href="#i-pause"></use></svg><svg class="icon i-go" aria-hidden="true"><use href="#i-play"></use></svg></button>
+            </div>
+          </div>
           <div class="half-text">
             <h3>Websites and web apps</h3>
             <p>A business website, a landing page, or a web app where your customers log in and get things done.</p>
