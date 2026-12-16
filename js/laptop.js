@@ -48,6 +48,7 @@ async function studio() {
 export async function mountLaptop(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.NoToneMapping;
+  renderer.debug.checkShaderErrors = false; // asking for errors makes the page wait for the graphics card
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.5, 40);
   scene.environment = await studio();
   scene.environmentIntensity = 0.62;
