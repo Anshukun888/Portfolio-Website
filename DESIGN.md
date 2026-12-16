@@ -27,7 +27,7 @@ Burgundy already looks like an error colour, so form errors always have a warnin
 
 Funnel Display for headings and large facts, Funnel Sans for everything else. Both are variable fonts in `assets/fonts/`.
 
-- The name "ANSHU" is Funnel Display 800, almost the full width. The handwriting is Caveat Brush, and its font file holds only the letters of "websites, apps & data"
+- The name "ANSHU" is Funnel Display 800, almost the full width. The handwriting is Caveat Brush, and its font file holds only the letters of "websites, apps & analytics"
 - h1 is `--fs` in `.hero`, limited by screen height so the buttons stay on the first screen
 - h2 `clamp(2.1rem, 4.4vw, 3.75rem)`, h3 1.375rem, body 17.5px, smallest text 16px
 - Text lines stay under 62 characters. Numbers use tabular figures

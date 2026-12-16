@@ -1,6 +1,6 @@
 # anshukunwar.com.np
 
-The website of Anshu Kunwar. I build websites and web apps, and I turn business data into dashboards.
+The website of Anshu Kunwar. I build websites and web apps, and I do data and business analytics.
 
 Plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves this folder as it is.
 
