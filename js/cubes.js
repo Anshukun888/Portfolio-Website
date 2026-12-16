@@ -1,8 +1,8 @@
-// The hero scene: about 3,000 cubes that are a website or a bar chart.
+// The scene in Services: about 3,000 cubes that are a website or a bar chart.
 // Loaded by main.js after the page is ready. See DESIGN.md, "3D scene".
 import * as THREE from 'three';
 
-const C = { marigold: '#FFC629', ink: '#142B4D', rhodo: '#C2183F', white: '#FFFFFF', mist: '#EDF2F8', slate: '#4A5D7A', sky: '#BCCDE2' };
+const C = { ink: '#3A0A14', hot: '#821F2D', white: '#FFFFFF', cream: '#F8ECE4', slate: '#6F4248', rose: '#DAA493', blush: '#F0D6C6' };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const rad = THREE.MathUtils.degToRad;
 const clamp = THREE.MathUtils.clamp;
@@ -42,24 +42,24 @@ function buildWebsite(half) {
   };
   block(0, 0, 8, 5.4, 0, 0.2, 0.2, C.white, 0.94);
   block(0, 0, 8, 0.5, 0.24, 0.25, 0.24, C.ink, 0.94);
-  for (const [i, c] of [C.marigold, C.mist, C.sky].entries()) block(0.22 + i * 0.3, 0.16, 0.19, 0.19, 0.44, 0.19, 0.14, c, 1);
+  for (const [i, c] of [C.rose, C.cream, C.blush].entries()) block(0.22 + i * 0.3, 0.16, 0.19, 0.19, 0.44, 0.19, 0.14, c, 1);
   block(2.4, 0.15, 3.2, 0.2, 0.42, 0.2, 0.1, C.white);
   block(0.5, 1.0, 3.3, 0.36, 0.5, 0.12, 0.22, C.ink);
   block(0.5, 1.5, 2.5, 0.36, 0.5, 0.12, 0.22, C.ink);
   block(0.5, 2.08, 3.1, 0.11, 0.4, 0.11, 0.1, C.slate);
   block(0.5, 2.3, 2.6, 0.11, 0.4, 0.11, 0.1, C.slate);
-  block(0.5, 2.62, 1.45, 0.46, 0.75, 0.115, 0.3, C.rhodo, 0.96);
+  block(0.5, 2.62, 1.45, 0.46, 0.75, 0.115, 0.3, C.hot, 0.96);
   // The picture: sun, snow and mountains
   const ridge = u => 0.5 - 0.3 * Math.max(0, 1 - Math.abs(u - 0.62) / 0.34) - 0.16 * Math.max(0, 1 - Math.abs(u - 0.24) / 0.26) + 0.1;
   block(4.35, 0.95, 3.15, 2.2, 0.42, 0.1, 0.16, (u, v) => {
     const top = ridge(u);
     if (v > top) return v < top + 0.11 ? [C.white, 0.16] : v > 0.8 ? [C.slate, 0.26] : [C.ink, 0.16];
-    if (Math.hypot((u - 0.2) * 1.43, v - 0.22) < 0.15) return [C.marigold, 0.1];
-    return C.sky;
+    if (Math.hypot((u - 0.2) * 1.43, v - 0.22) < 0.15) return [C.rose, 0.1];
+    return C.blush;
   });
   for (let i = 0; i < 3; i++) {
     const x = 0.5 + i * 2.4;
-    block(x, 3.5, 2.2, 1.5, 0.4, 0.15, 0.18, C.sky);
+    block(x, 3.5, 2.2, 1.5, 0.4, 0.15, 0.18, C.blush);
     block(x + 0.2, 3.7, 0.42, 0.42, 0.6, 0.14, 0.16, C.ink);
     block(x + 0.2, 4.35, 1.6, 0.12, 0.58, 0.12, 0.1, C.ink);
     block(x + 0.2, 4.6, 1.1, 0.12, 0.58, 0.12, 0.1, C.slate);
@@ -68,8 +68,8 @@ function buildWebsite(half) {
 }
 
 const BAR = { px: 0.43, pz: 0.8, w: 0.33, h: 4.7 };
-// One shade per state, from ink at the back to a lighter blue in front, so the rows stay apart
-const rowColour = i => `#${new THREE.Color(C.ink).lerp(new THREE.Color('#7C93B5'), i * 0.2).getHexString()}`;
+// Rose for every state, a little deeper at the back, so the rows stay apart
+const rowColour = i => `#${new THREE.Color('#B4705F').lerp(new THREE.Color(C.rose), i * 0.2).getHexString()}`;
 
 function buildChart(data, half) {
   const out = [], bars = [];
@@ -89,7 +89,7 @@ function buildChart(data, half) {
       out.push({
         p: [x + a * cw, (l + 0.5) * lh, z + b * cw],
         s: [cw * 0.95, lh * (l === layers - 1 ? 1 : 0.9), cw * 0.95],
-        c: peak ? C.rhodo : shade, bar,
+        c: peak ? C.hot : shade, bar,
       });
     }
   }));
@@ -106,10 +106,10 @@ function pairUp(web, chart, random) {
     }
   };
   fill(web, web.filter(c => c.layer === 0));
-  fill(chart, chart.filter(c => c.c !== C.rhodo));
+  fill(chart, chart.filter(c => c.c !== C.hot));
   const order = list => {
-    const hot = list.filter(c => c.c === C.rhodo);
-    const rest = list.filter(c => c.c !== C.rhodo).map(c => [c.p[0] + random() * 1.6, c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    const hot = list.filter(c => c.c === C.hot);
+    const rest = list.filter(c => c.c !== C.hot).map(c => [c.p[0] + random() * 1.6, c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     return { hot, rest };
   };
   const w = order(web), c = order(chart), extra = c.hot.splice(w.hot.length);
@@ -135,7 +135,7 @@ export async function mount({ stage, tip, onShape, reduced, phone }) {
   stage.prepend(canvas);
 
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight('#ffffff', '#ffe3a0', 1.75));
+  scene.add(new THREE.HemisphereLight('#ffffff', '#f6d9cb', 1.75));
   const sun = new THREE.DirectionalLight('#ffffff', 2.5);
   sun.position.set(-4, 11, 7);
   sun.castShadow = true;
@@ -145,7 +145,7 @@ export async function mount({ stage, tip, onShape, reduced, phone }) {
   sun.shadow.radius = 4;
   scene.add(sun);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: '#8a5a00', opacity: 0.38 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: '#5a1a14', opacity: 0.3 }));
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
@@ -209,9 +209,7 @@ export async function mount({ stage, tip, onShape, reduced, phone }) {
   };
   const fitted = {};
   function fit(name) {
-    const v = VIEW[name], wide = innerWidth >= 900;
-    // On wide screens the stage runs past the right edge. The website may too, the chart may not.
-    const right = wide && name === 'chart' ? 0.8 : 0.96;
+    const v = VIEW[name], right = name === 'chart' ? 0.8 : 0.96; // the chart needs room for its shadow
     const top = name === 'chart' ? 1 - 124 / stage.clientHeight : 0.92; // room for the label above the peak
     let lo = 6, hi = 60;
     for (let i = 0; i < 18; i++) {
@@ -433,7 +431,12 @@ export async function mount({ stage, tip, onShape, reduced, phone }) {
   if (reduced.matches) go('web', 1);
   else {
     wake();
-    pause = setTimeout(() => go('web', 2.5, () => { pause = setTimeout(() => go('chart', 2.6), 1800); }), 500);
+    // The story waits until the visitor sees it
+    new IntersectionObserver((es, o) => {
+      if (!es.some(e => e.isIntersecting)) return;
+      o.disconnect();
+      if (shape === 'cloud') pause = setTimeout(() => go('web', 2.5, () => { pause = setTimeout(() => go('chart', 2.6), 1800); }), 300);
+    }, { threshold: 0.35 }).observe(stage);
   }
   return {
     show(name) {

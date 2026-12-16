@@ -6,7 +6,7 @@
   <title>Anshu Kunwar | Websites, web apps and dashboards</title>
   <meta name="description" content="I'm Anshu Kunwar, a freelancer in Nepal. I build websites and web apps, and I turn business data into dashboards. See my work and send me a message.">
   <link rel="canonical" href="https://anshukunwar.com.np/">
-  <meta name="theme-color" content="#FFC629">
+  <meta name="theme-color" content="#4A0D18">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anshukunwar.com.np/">
   <meta property="og:title" content="Anshu Kunwar | Websites, web apps and dashboards">
@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="preload" href="assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="assets/hero/anshu-cut-full.webp" imagesrcset="assets/hero/anshu-cut-480.webp 480w, assets/hero/anshu-cut-full.webp 746w" imagesizes="(max-width: 420px) 92vw, 746px" fetchpriority="high">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
@@ -34,6 +35,7 @@
     <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m5 5 14 14M19 5 5 19"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M12 3v17M5 13l7 7 7-7"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m15 4-8 8 8 8"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m9 4 8 8-8 8"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 2.5h8l5 5v14H6zM13.5 3v5H19M9 13h7M9 17h7"/></symbol>
@@ -41,15 +43,15 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-head">
-    <div class="wrap head-row">
+    <div class="head-row">
       <a class="name" href="#home">Anshu Kunwar</a>
       <nav class="head-nav" aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="#projects">Work</a>
-        <a href="#about">About</a>
-        <a class="btn btn-ink" href="#contact">Message me</a>
+        <a class="tag-link" href="#services">Services</a>
+        <a class="tag-link" href="#projects">Work</a>
+        <a class="tag-link push" href="#about">About</a>
+        <a class="tag-link" href="#contact">Message me</a>
       </nav>
-      <button class="icon-btn menu-btn js-only" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+      <button class="tag-link menu-btn js-only" type="button" aria-haspopup="dialog" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>Menu</button>
     </div>
   </header>
 
@@ -59,72 +61,36 @@
       <a href="#services">Services</a>
       <a href="#projects">Work</a>
       <a href="#about">About</a>
-      <a class="btn btn-ink" href="#contact">Message me</a>
+      <a class="btn btn-white" href="#contact">Message me</a>
     </nav>
   </dialog>
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <h1 id="hero-title">I build websites, apps and dashboards for your business.</h1>
-          <p class="lead">I'm Anshu Kunwar, a freelancer in Nepal. You work directly with me, from the first message to launch.</p>
-          <div class="btn-row">
-            <a class="btn btn-ink" href="#projects">See my work</a>
-            <a class="btn btn-line" href="#contact">Message me</a>
-          </div>
+      <p class="big-name" aria-hidden="true"><span>ANSHU</span></p>
+      <p class="hand" aria-hidden="true">websites, apps &amp; data</p>
+      <div class="me"><img src="assets/hero/anshu-cut-full.webp" srcset="assets/hero/anshu-cut-480.webp 480w, assets/hero/anshu-cut-full.webp 746w" sizes="(max-width: 420px) 92vw, 746px" width="746" height="1035" alt="Anshu Kunwar in a black suit, holding an open laptop" fetchpriority="high"></div>
+      <div class="badge" aria-hidden="true">
+        <div class="badge-card">
+          <p class="badge-title">FREELANCER CARD</p>
+          <img src="assets/hero/anshu-face-180.webp" srcset="assets/hero/anshu-face-180.webp 180w, assets/hero/anshu-face-full.webp 360w" sizes="100px" width="360" height="360" alt="">
+          <dl>
+            <div><dt>NAME</dt><dd>Anshu Kunwar</dd></div>
+            <div><dt>WORK</dt><dd>Web apps + dashboards</dd></div>
+            <div><dt>BASED</dt><dd>Hetauda, Nepal</dd></div>
+            <div><dt>SITE</dt><dd>anshukunwar.com.np</dd></div>
+          </dl>
         </div>
       </div>
-      <div class="hero-scene">
-        <div class="stage" id="stage">
-          <noscript><img src="assets/hero-still.webp" width="1400" height="900" alt=""></noscript>
-          <p class="tip" id="tip" aria-hidden="true" hidden><span></span><strong></strong></p>
-        </div>
-        <p class="sr-only">A picture made of small cubes that form two shapes. The first is a website with a heading, a picture, three cards and a button. The second is a bar chart of delivered orders per month in 6 Brazilian states, from January 2017 to August 2018. Orders grow in every state. The tallest bar is São Paulo in August 2018, with 3,164 orders.</p>
-        <div class="scene-controls">
-          <div class="switch js-only" role="group" aria-label="What the cubes show" hidden>
-            <button type="button" data-shape="web" aria-pressed="false">Websites and apps</button>
-            <button type="button" data-shape="chart" aria-pressed="false">Data and dashboards</button>
-          </div>
-          <p class="scene-note" id="scene-note"><a href="#project-olist">Real data: delivered orders per month, from my Olist project</a></p>
+      <div class="hero-text">
+        <h1 id="hero-title">I build websites, apps and dashboards for your business.</h1>
+        <p class="lead">I'm Anshu Kunwar, a freelancer in Nepal. You work directly with me.</p>
+        <div class="btn-row">
+          <a class="btn btn-ink" href="#projects">See my work</a>
+          <a class="btn btn-line" href="#contact">Message me</a>
         </div>
       </div>
-    </section>
-
-    <section class="services" id="services" aria-labelledby="services-title">
-      <div class="wrap"><h2 id="services-title">Two things I can do for you</h2></div>
-      <div class="halves">
-        <div class="half half-web">
-          <div class="half-pic"><img src="assets/work/leakguard-landing-full.webp" srcset="assets/work/leakguard-landing-720.webp 720w, assets/work/leakguard-landing-full.webp 1400w" sizes="(min-width: 768px) 46vw, 94vw" width="1400" height="875" alt="Home page of LeakGuard, a web app I built" loading="lazy" decoding="async"></div>
-          <div class="half-text">
-            <h3>Websites and web apps</h3>
-            <p>A business website, a landing page, or a web app where your customers log in and get things done.</p>
-            <ul class="plain">
-              <li>Works well on phones, where many people will open it</li>
-              <li>Logins, dashboards, reminders and admin pages when you need them</li>
-              <li>I put it online and show you how to use it</li>
-            </ul>
-            <a class="btn btn-ink" href="#contact" data-need="Website or web app">Ask about a website or app</a>
-          </div>
-        </div>
-        <div class="half half-data">
-          <div class="half-pic"><img src="assets/work/olist-overview-full.webp" srcset="assets/work/olist-overview-720.webp 720w, assets/work/olist-overview-full.webp 1332w" sizes="(min-width: 768px) 46vw, 94vw" width="1332" height="741" alt="Sales dashboard I built in Power BI" loading="lazy" decoding="async"></div>
-          <div class="half-text">
-            <h3>Data and dashboards</h3>
-            <p>Sales, stock or customers in Excel files that nobody wants to open? I clean them, find what they say, and show it on one screen.</p>
-            <ul class="plain">
-              <li>Messy Excel files cleaned and put in order</li>
-              <li>The answers in plain words, with the numbers behind them</li>
-              <li>A Power BI dashboard you can use yourself</li>
-            </ul>
-            <a class="btn btn-ink" href="#contact" data-need="Dashboard or data work">Ask about a dashboard</a>
-          </div>
-        </div>
-      </div>
-      <div class="wrap both">
-        <p class="both-line">Need both? I can build your app and the dashboard that shows how it is doing.</p>
-        <p>Tell me what you need and I will send you a price before any work starts.</p>
-      </div>
+      <p class="hint" aria-hidden="true">scroll into my work<svg class="icon"><use href="#i-down"></use></svg></p>
     </section>
 
     <section class="work" id="projects" aria-labelledby="work-title">
@@ -224,6 +190,59 @@
       </div>
     </section>
 
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="cubes">
+        <div class="wrap cubes-grid">
+          <div class="cubes-text">
+            <h2 id="services-title">Two things I can do for you</h2>
+            <p class="lead">The same blocks can be a website or a chart. Press a button to see them change.</p>
+            <div class="switch js-only" role="group" aria-label="What the cubes show" hidden>
+                <button type="button" data-shape="web" aria-pressed="false">Websites and apps</button>
+                <button type="button" data-shape="chart" aria-pressed="false">Data and dashboards</button>
+            </div>
+            <p class="scene-note" id="scene-note"><a href="#project-olist">Real data: delivered orders per month, from my Olist project</a></p>
+          </div>
+          <div class="stage" id="stage">
+            <noscript><img src="assets/cubes-still.webp" width="1400" height="900" alt=""></noscript>
+            <p class="tip" id="tip" aria-hidden="true" hidden><span></span><strong></strong></p>
+          </div>
+          <p class="sr-only">A picture made of small cubes that form two shapes. The first is a website with a heading, a picture, three cards and a button. The second is a bar chart of delivered orders per month in 6 Brazilian states, from January 2017 to August 2018. Orders grow in every state. The tallest bar is São Paulo in August 2018, with 3,164 orders.</p>
+        </div>
+      </div>
+      <div class="halves">
+        <div class="half half-web">
+          <div class="half-pic"><img src="assets/work/leakguard-landing-full.webp" srcset="assets/work/leakguard-landing-720.webp 720w, assets/work/leakguard-landing-full.webp 1400w" sizes="(min-width: 768px) 46vw, 94vw" width="1400" height="875" alt="Home page of LeakGuard, a web app I built" loading="lazy" decoding="async"></div>
+          <div class="half-text">
+            <h3>Websites and web apps</h3>
+            <p>A business website, a landing page, or a web app where your customers log in and get things done.</p>
+            <ul class="plain">
+              <li>Works well on phones, where many people will open it</li>
+              <li>Logins, dashboards, reminders and admin pages when you need them</li>
+              <li>I put it online and show you how to use it</li>
+            </ul>
+            <a class="btn btn-ink" href="#contact" data-need="Website or web app">Ask about a website or app</a>
+          </div>
+        </div>
+        <div class="half half-data">
+          <div class="half-pic"><img src="assets/work/olist-overview-full.webp" srcset="assets/work/olist-overview-720.webp 720w, assets/work/olist-overview-full.webp 1332w" sizes="(min-width: 768px) 46vw, 94vw" width="1332" height="741" alt="Sales dashboard I built in Power BI" loading="lazy" decoding="async"></div>
+          <div class="half-text">
+            <h3>Data and dashboards</h3>
+            <p>Sales, stock or customers in Excel files that nobody wants to open? I clean them, find what they say, and show it on one screen.</p>
+            <ul class="plain">
+              <li>Messy Excel files cleaned and put in order</li>
+              <li>The answers in plain words, with the numbers behind them</li>
+              <li>A Power BI dashboard you can use yourself</li>
+            </ul>
+            <a class="btn btn-ink" href="#contact" data-need="Dashboard or data work">Ask about a dashboard</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap both">
+        <p class="both-line">Need both? I can build your app and the dashboard that shows how it is doing.</p>
+        <p>Tell me what you need and I will send you a price before any work starts.</p>
+      </div>
+    </section>
+
     <section class="process" aria-labelledby="process-title">
       <div class="wrap">
         <h2 id="process-title">How a project with me goes</h2>
@@ -238,7 +257,7 @@
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <div class="portrait"><img src="assets/anshu-full.webp" srcset="assets/anshu-320.webp 320w, assets/anshu-full.webp 541w" sizes="(min-width: 768px) 40vw, 100vw" width="541" height="756" alt="Anshu Kunwar in a dark jacket and shirt" loading="lazy" decoding="async"></div>
+        <div class="portrait"><img src="assets/hero/anshu-cut-full.webp" srcset="assets/hero/anshu-cut-480.webp 480w, assets/hero/anshu-cut-full.webp 746w" sizes="(min-width: 768px) 38vw, 92vw" width="746" height="1035" alt="Anshu Kunwar holding an open laptop" loading="lazy" decoding="async"></div>
         <div class="about-text">
           <h2 id="about-title">One person for both jobs</h2>
           <p class="lead">I'm Anshu, from Hetauda in Nepal. I build websites and web apps, and I turn business data into dashboards.</p>
@@ -295,7 +314,7 @@
       <div class="wrap contact-grid">
         <div class="contact-side">
           <h2 id="contact-title">Tell me what you need</h2>
-          <div class="who"><img src="assets/anshu-face-full.webp" srcset="assets/anshu-face-160.webp 160w, assets/anshu-face-full.webp 320w" sizes="88px" width="320" height="320" alt="Anshu Kunwar" loading="lazy" decoding="async"><p>Your message comes straight to me, and I will reply to your email.</p></div>
+          <div class="who"><img src="assets/hero/anshu-face-180.webp" srcset="assets/hero/anshu-face-180.webp 180w, assets/hero/anshu-face-full.webp 360w" sizes="88px" width="360" height="360" alt="Anshu Kunwar" loading="lazy" decoding="async"><p>Your message comes straight to me, and I will reply to your email.</p></div>
           <ul class="ways">
             <li><a class="mail" href="mailto:anshukun777@gmail.com">anshukun777@gmail.com</a><button class="copy js-only" type="button" data-copy="anshukun777@gmail.com">Copy email</button></li>
             <li><a class="link" href="https://www.linkedin.com/in/anshu-kunwar02/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>

@@ -19,7 +19,7 @@ Open http://localhost:8000. Opening `index.html` with a double-click does not wo
 | `index.html` | All text and projects |
 | `css/site.css` | All styles |
 | `js/main.js` | Menu, project slider, contact form |
-| `js/hero.js` | The 3D scene |
+| `js/cubes.js` | The 3D cubes in Services |
 | `data/orders.json` | Numbers for the 3D chart |
 | `assets/` | Pictures and fonts |
 | `vendor/` | Three.js 0.185 |

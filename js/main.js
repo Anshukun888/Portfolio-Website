@@ -5,7 +5,7 @@ const smooth = () => (reduced.matches ? 'auto' : 'smooth');
 
 // ---- Header, phone menu and project details --------------------------------
 const head = $('.site-head');
-new IntersectionObserver(([e]) => head.classList.toggle('past', !e.isIntersecting), { rootMargin: '-73px 0px 0px' }).observe($('.hero'));
+new IntersectionObserver(([e]) => head.classList.toggle('past', !e.isIntersecting), { rootMargin: '-65px 0px 0px' }).observe($('.hero'));
 
 const menu = $('#menu');
 $('.menu-btn').addEventListener('click', () => menu.showModal()); // a modal dialog traps focus and closes with Escape
@@ -244,7 +244,7 @@ $('[data-copy]').addEventListener('click', async e => {
   setTimeout(() => { b.textContent = 'Copy email'; }, 2500);
 });
 
-// ---- 3D hero, loaded last --------------------------------------------------
+// ---- The cubes in Services, loaded when they come near --------------------------------------------------
 const stage = $('#stage'), buttons = $('.switch'), note = $('#scene-note');
 let pictured = false;
 function still() {
@@ -253,16 +253,16 @@ function still() {
   buttons.hidden = true;
   $('#tip').hidden = true;
   $('canvas', stage)?.remove();
-  stage.parentElement.classList.add('still');
+  stage.closest('.cubes').classList.add('still');
   const img = new Image(1400, 900);
   img.alt = '';
-  img.src = 'assets/hero-still.webp';
+  img.src = 'assets/cubes-still.webp';
   stage.prepend(img);
 }
 async function startScene() {
   if (!document.createElement('canvas').getContext('webgl2')) { still(); return; }
   try {
-    const { mount } = await import('./hero.js');
+    const { mount } = await import('./cubes.js');
     const scene = await mount({
       stage, tip: $('#tip'), reduced,
       phone: innerWidth < 768,
@@ -279,5 +279,6 @@ async function startScene() {
     still();
   }
 }
-const idle = window.requestIdleCallback || (fn => setTimeout(fn, 200));
-if (document.readyState === 'complete') idle(startScene); else addEventListener('load', () => idle(startScene), { once: true });
+new IntersectionObserver((es, o) => {
+  if (es.some(e => e.isIntersecting)) { o.disconnect(); startScene(); }
+}, { rootMargin: '600px 0px' }).observe(stage);
