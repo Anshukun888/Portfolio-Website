@@ -457,7 +457,7 @@ html:not(.js) .details [data-close] { display: none; }
   .half-web .half-pic { padding: 1.5rem var(--gutter) 1.5rem 0; }
   .half .half-text { margin: 1.5rem var(--gutter) 0; }
   .filters { display: flex; width: 100%; }
-  .filters button { flex: 1 1 auto; padding-inline: 0.5rem; }
+  .filters button { flex: 1 1 auto; min-width: 2.75rem; padding-inline: 0.5rem; }
   .item { grid-template-columns: 1fr; row-gap: 1.25rem; }
   .js .items { perspective: 900px; margin-top: 2rem; }
   .js .item .item-pic, .js .item:nth-child(even) .item-pic { width: 84%; min-width: 0; }
