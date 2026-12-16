@@ -16,12 +16,16 @@ Open http://localhost:8000. Opening `index.html` with a double-click does not wo
 
 | Path | What |
 |---|---|
-| `index.html` | All text and projects |
+| `index.html` | All text, the Work list and the project details |
+| `js/projects.js` | The five projects on the laptop: name, ticket, text, link |
 | `css/site.css` | All styles |
-| `js/main.js` | Menu, project slider, contact form |
+| `js/main.js` | Menu, project details, Work filter, contact form |
+| `js/dive.js` | The dive into the laptop, the videos and their buttons |
+| `js/laptop.js` | The 3D laptop |
+| `js/motion.js` | 3D movement while scrolling |
 | `js/cubes.js` | The 3D cubes in Services |
 | `data/orders.json` | Numbers for the 3D chart |
-| `assets/` | Pictures and fonts |
+| `assets/` | Pictures and fonts. `assets/screens/` has one video (1280 x 720, silent) and one picture per project |
 | `vendor/` | Three.js 0.185 |
 | `DESIGN.md` | Colours, type and rules |
 

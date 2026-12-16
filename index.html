@@ -23,7 +23,18 @@
   <link rel="preload" href="assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" href="assets/hero/anshu-cut-full.webp" imagesrcset="assets/hero/anshu-cut-480.webp 480w, assets/hero/anshu-cut-full.webp 746w" imagesizes="(max-width: 420px) 92vw, 746px" fetchpriority="high">
   <link rel="stylesheet" href="css/site.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    document.documentElement.classList.add('js');
+    // The browser may not scroll by itself: a reload always starts at the top, only the back button finds the old place
+    history.scrollRestoration = 'manual';
+    {
+      const type = performance.getEntriesByType('navigation')[0]?.type;
+      const store = (f) => { try { return f(); } catch { return null; } }; // storage can be blocked
+      if (type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+      if (type === 'back_forward') addEventListener('DOMContentLoaded', () => scrollTo({ top: +store(() => sessionStorage.getItem('y')) || 0, behavior: 'instant' }));
+      addEventListener('pagehide', () => store(() => sessionStorage.setItem('y', scrollY)));
+    }
+  </script>
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
   <script type="module" src="js/main.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Anshu Kunwar","url":"https://anshukunwar.com.np/","image":"https://anshukunwar.com.np/assets/share.jpg","email":"mailto:anshukun777@gmail.com","jobTitle":"Freelance web developer and data analyst","address":{"@type":"PostalAddress","addressLocality":"Hetauda","addressCountry":"NP"},"affiliation":{"@type":"CollegeOrUniversity","name":"Hetauda School of Management and Social Sciences, Tribhuvan University"},"knowsAbout":["Websites","Web apps","Django","Power BI","Dashboards","SQL"],"sameAs":["https://github.com/Anshukun888","https://www.linkedin.com/in/anshu-kunwar02/"]}</script>
@@ -35,6 +46,8 @@
     <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m5 5 14 14M19 5 5 19"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 3.5v17l14-8.5z"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M12 3v17M5 13l7 7 7-7"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m15 4-8 8 8 8"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m9 4 8 8-8 8"/></symbol>
@@ -66,7 +79,8 @@
   </dialog>
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
+    <section class="dive" id="home" aria-labelledby="hero-title">
+    <div class="hero">
       <p class="big-name" aria-hidden="true"><span>ANSHU</span></p>
       <p class="hand" aria-hidden="true">websites, apps &amp; data</p>
       <div class="me"><img src="assets/hero/anshu-cut-full.webp" srcset="assets/hero/anshu-cut-480.webp 480w, assets/hero/anshu-cut-full.webp 746w" sizes="(max-width: 420px) 92vw, 746px" width="746" height="1035" alt="Anshu Kunwar in a black suit, holding an open laptop" fetchpriority="high"></div>
@@ -86,18 +100,55 @@
         <h1 id="hero-title">I build websites, apps and dashboards for your business.</h1>
         <p class="lead">I'm Anshu Kunwar, a freelancer in Nepal. You work directly with me.</p>
         <div class="btn-row">
-          <a class="btn btn-ink" href="#projects">See my work</a>
+          <a class="btn btn-ink" id="dive-btn" href="#projects">See my work</a>
           <a class="btn btn-line" href="#contact">Message me</a>
         </div>
       </div>
       <p class="hint" aria-hidden="true">scroll into my work<svg class="icon"><use href="#i-down"></use></svg></p>
+
+      <div class="lap-shade js-only"></div>
+      <canvas class="js-only" id="laptop" aria-hidden="true"></canvas>
+      <img class="fingers js-only" src="assets/hero/anshu-fingers.webp" width="190" height="130" alt="" loading="lazy">
+      <div class="show js-only" id="show" role="region" aria-label="My projects on the laptop" tabindex="-1" inert>
+        <div class="ticket">
+          <p class="ticket-name"></p>
+          <dl>
+            <div><dt>Type</dt><dd class="t-type"></dd></div>
+            <div><dt>Tools</dt><dd class="t-tools"></dd></div>
+            <div><dt>Year</dt><dd class="t-year"></dd></div>
+          </dl>
+        </div>
+        <div class="show-text">
+          <p class="count"></p>
+          <p class="show-one"></p>
+          <div class="show-links">
+            <button class="btn btn-white" id="details-btn" type="button">View details<span class="sr-only"></span></button>
+            <a class="btn btn-clear" id="live" href="https://leakguard.pythonanywhere.com" target="_blank" rel="noopener">Open live site<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <div class="lap">
+          <img class="lap-still" src="assets/hero/laptop.webp" width="1204" height="896" alt="" loading="lazy">
+          <div class="screen"><div class="screen-in">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+            <button class="screen-btn" type="button"></button>
+            <div class="flash"></div>
+          </div></div>
+        </div>
+        <div class="controls" role="group" aria-label="Change project">
+          <button class="round" id="prev" type="button" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+          <button class="round small-round" id="pause" type="button" aria-label="Pause the videos"><svg class="icon i-stop" aria-hidden="true"><use href="#i-pause"></use></svg><svg class="icon i-go" aria-hidden="true"><use href="#i-play"></use></svg></button>
+          <button class="round" id="next" type="button" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+        </div>
+        <p class="sr-only" id="show-status" aria-live="polite"></p>
+      </div>
+    </div>
     </section>
 
     <section class="work" id="projects" aria-labelledby="work-title">
       <div class="wrap work-head">
         <div>
           <h2 id="work-title">My work</h2>
-          <p>Five projects I built myself, for college and on my own.</p>
+          <p>All five projects in one list. I built each one myself, for college or on my own.</p>
         </div>
         <div class="filters js-only" role="group" aria-label="Show">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -105,89 +156,63 @@
           <button type="button" data-filter="data" aria-pressed="false">Data</button>
         </div>
       </div>
-      <div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="Projects">
-        <div class="track" id="track" tabindex="0" role="group" aria-label="Projects. Use the left and right arrow keys.">
-        <ul class="rail">
-          <li class="slide" id="project-leakguard" data-cat="web" data-name="LeakGuard">
-            <article class="slide-card">
-              <div class="slide-media media-leakguard"><img src="assets/work/leakguard-dashboard-full.webp" srcset="assets/work/leakguard-dashboard-720.webp 720w, assets/work/leakguard-dashboard-full.webp 1400w" sizes="(min-width: 1024px) 52vw, 88vw" width="1400" height="875" alt="LeakGuard dashboard with a timeline of free trials and the amount you could be charged in the next 7 days" loading="lazy" decoding="async"><div class="phone"><img src="assets/work/leakguard-phone-full.webp" srcset="assets/work/leakguard-phone-320.webp 320w, assets/work/leakguard-phone-full.webp 600w" sizes="160px" width="600" height="1298" alt="" loading="lazy" decoding="async"></div></div>
-              <div class="slide-text">
-                <p class="tag">Web app</p>
-                <h3>LeakGuard</h3>
-                <p class="slide-one">Reminds you before a free trial ends, so you are not charged by surprise.</p>
-                <p class="small">My newest project, 2026. It is live, so you can open it and try it.</p>
-                <p class="small tools"><span class="sr-only">Made with: </span>Python, Django, SQLite, JavaScript, web push</p>
-                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="leakguard">View details<span class="sr-only"> of LeakGuard</span></button><a class="link" href="https://leakguard.pythonanywhere.com" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg>Open LeakGuard<span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="https://github.com/Anshukun888/leakguard" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code<span class="sr-only"> (opens in a new tab)</span></a></div>
-              </div>
-            </article>
-          </li>
-          <li class="slide" id="project-olist" data-cat="data" data-name="Olist E-commerce Analysis">
-            <article class="slide-card">
-              <div class="slide-media media-olist"><img src="assets/work/olist-overview-full.webp" srcset="assets/work/olist-overview-720.webp 720w, assets/work/olist-overview-full.webp 1332w" sizes="(min-width: 1024px) 52vw, 88vw" width="1332" height="741" alt="Olist dashboard with total revenue of 15.42M, 96K orders, monthly trends and a map of Brazil" loading="lazy" decoding="async"></div>
-              <div class="slide-text">
-                <p class="tag">Data</p>
-                <h3>Olist <span class="nowrap">E-commerce</span> Analysis</h3>
-                <p class="slide-one">Shows an online marketplace where its sales come from, and that only about 3% of customers ever bought again.</p>
-                <p class="small">My own study project with public data from Kaggle. Olist did not hire me.</p>
-                <p class="small tools"><span class="sr-only">Made with: </span>Excel, MySQL, Power BI, DAX</p>
-                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="olist">View details<span class="sr-only"> of Olist E-commerce Analysis</span></button><a class="link" href="https://github.com/Anshukun888/olist-ecommerce-analysis" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code and files<span class="sr-only"> (opens in a new tab)</span></a></div>
-              </div>
-            </article>
-          </li>
-          <li class="slide" id="project-musclemap" data-cat="web" data-name="Muscle Map">
-            <article class="slide-card">
-              <div class="slide-media media-musclemap"><img src="assets/work/musclemap-heatmap-full.webp" srcset="assets/work/musclemap-heatmap-720.webp 720w, assets/work/musclemap-heatmap-full.webp 1400w" sizes="(min-width: 1024px) 52vw, 88vw" width="1400" height="941" alt="Muscle Map page with active workouts and a body drawing where the muscles trained most are dark red" loading="lazy" decoding="async"></div>
-              <div class="slide-text">
-                <p class="tag">Web app</p>
-                <h3>Muscle Map</h3>
-                <p class="slide-one">Plan your workouts, log them, and see which muscles you train most.</p>
-                <p class="small">A college project.</p>
-                <p class="small tools"><span class="sr-only">Made with: </span>PHP, MySQL, JavaScript</p>
-                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="musclemap">View details<span class="sr-only"> of Muscle Map</span></button><a class="link" href="https://github.com/Anshukun888/Workout-saas" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code<span class="sr-only"> (opens in a new tab)</span></a></div>
-              </div>
-            </article>
-          </li>
-          <li class="slide" id="project-bmw" data-cat="data" data-name="BMW Global Sales Analysis">
-            <article class="slide-card">
-              <div class="slide-media media-bmw"><img src="assets/work/bmw-overview-full.webp" srcset="assets/work/bmw-overview-720.webp 720w, assets/work/bmw-overview-full.webp 1318w" sizes="(min-width: 1024px) 52vw, 88vw" width="1318" height="734" alt="BMW sales dashboard with the electric share trend, units sold and revenue by region" loading="lazy" decoding="async"></div>
-              <div class="slide-text">
-                <p class="tag">Data</p>
-                <h3>BMW Global Sales Analysis</h3>
-                <p class="slide-one">Shows how the electric share of car sales grew from about 2% to 19% between 2018 and 2025.</p>
-                <p class="small">My own study project with public data from Kaggle. BMW did not hire me.</p>
-                <p class="small tools"><span class="sr-only">Made with: </span>Excel, Power BI, DAX</p>
-                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="bmw">View details<span class="sr-only"> of BMW Global Sales Analysis</span></button><a class="link" href="https://github.com/Anshukun888/bmw-sales-analysis" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code and files<span class="sr-only"> (opens in a new tab)</span></a></div>
-              </div>
-            </article>
-          </li>
-          <li class="slide" id="project-gamehatch" data-cat="web" data-name="GameHatch">
-            <article class="slide-card">
-              <div class="slide-media media-gamehatch"><img src="assets/work/gamehatch-home-full.webp" srcset="assets/work/gamehatch-home-720.webp 720w, assets/work/gamehatch-home-full.webp 1400w" sizes="(min-width: 1024px) 52vw, 88vw" width="1400" height="875" alt="GameHatch home page, dark red with a glowing title and an Explore games button" loading="lazy" decoding="async"></div>
-              <div class="slide-text">
-                <p class="tag">Website</p>
-                <h3>GameHatch</h3>
-                <p class="slide-one">A game catalogue you can browse on a phone or a computer.</p>
-                <p class="small">A front-end design project.</p>
-                <p class="small tools"><span class="sr-only">Made with: </span>HTML, CSS, JavaScript, Bootstrap</p>
-                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="gamehatch">View details<span class="sr-only"> of GameHatch</span></button></div>
-              </div>
-            </article>
-          </li>
-        </ul>
-        </div>
-        <div class="wrap slider-bar js-only">
-          <button class="icon-btn" type="button" id="prev" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
-          <button class="icon-btn" type="button" id="next" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
-          <div class="jump" role="group" aria-label="Go to project">
-            <button type="button" data-jump="leakguard" data-cat="web">LeakGuard</button>
-            <button type="button" data-jump="olist" data-cat="data">Olist</button>
-            <button type="button" data-jump="musclemap" data-cat="web">Muscle Map</button>
-            <button type="button" data-jump="bmw" data-cat="data">BMW</button>
-            <button type="button" data-jump="gamehatch" data-cat="web">GameHatch</button>
+      <ul class="wrap items">
+        <li class="item" id="project-leakguard" data-cat="web">
+          <div class="item-pic"><img src="assets/work/leakguard-dashboard-full.webp" srcset="assets/work/leakguard-dashboard-720.webp 720w, assets/work/leakguard-dashboard-full.webp 1400w" sizes="(min-width: 768px) 46vw, 92vw" width="1400" height="875" alt="LeakGuard dashboard with a timeline of free trials and the amount you could be charged in the next 7 days" loading="lazy" decoding="async"></div>
+          <div class="item-text">
+            <p class="tag">Web app</p>
+            <h3>LeakGuard</h3>
+            <p class="item-one">Reminds you before a free trial ends, so you are not charged by surprise.</p>
+            <p class="small">My newest project, 2026. It is live, so you can open it and try it.</p>
+            <p class="small tools"><span class="sr-only">Made with: </span>Python, Django, SQLite, JavaScript, web push</p>
+            <div class="item-links"><button class="btn btn-ink js-only" type="button" data-details="leakguard">View details<span class="sr-only"> of LeakGuard</span></button><a class="link" href="https://leakguard.pythonanywhere.com" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg>Open LeakGuard<span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="https://github.com/Anshukun888/leakguard" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code<span class="sr-only"> (opens in a new tab)</span></a></div>
           </div>
-        </div>
-        <p class="sr-only" id="slide-status" aria-live="polite"></p>
-      </div>
+        </li>
+        <li class="item" id="project-olist" data-cat="data">
+          <div class="item-pic"><img src="assets/work/olist-overview-full.webp" srcset="assets/work/olist-overview-720.webp 720w, assets/work/olist-overview-full.webp 1332w" sizes="(min-width: 768px) 46vw, 92vw" width="1332" height="741" alt="Olist dashboard with total revenue of 15.42M, 96K orders, monthly trends and a map of Brazil" loading="lazy" decoding="async"></div>
+          <div class="item-text">
+            <p class="tag">Data</p>
+            <h3>Olist <span class="nowrap">E-commerce</span> Analysis</h3>
+            <p class="item-one">Shows an online marketplace where its sales come from, and that only about 3% of customers ever bought again.</p>
+            <p class="small">My own study project with public data from Kaggle. Olist did not hire me.</p>
+            <p class="small tools"><span class="sr-only">Made with: </span>Excel, MySQL, Power BI, DAX</p>
+            <div class="item-links"><button class="btn btn-ink js-only" type="button" data-details="olist">View details<span class="sr-only"> of Olist E-commerce Analysis</span></button><a class="link" href="https://github.com/Anshukun888/olist-ecommerce-analysis" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code and files<span class="sr-only"> (opens in a new tab)</span></a></div>
+          </div>
+        </li>
+        <li class="item" id="project-musclemap" data-cat="web">
+          <div class="item-pic"><img src="assets/work/musclemap-heatmap-full.webp" srcset="assets/work/musclemap-heatmap-720.webp 720w, assets/work/musclemap-heatmap-full.webp 1400w" sizes="(min-width: 768px) 46vw, 92vw" width="1400" height="941" alt="Muscle Map page with active workouts and a body drawing where the muscles trained most are dark red" loading="lazy" decoding="async"></div>
+          <div class="item-text">
+            <p class="tag">Web app</p>
+            <h3>Muscle Map</h3>
+            <p class="item-one">Plan your workouts, log them, and see which muscles you train most.</p>
+            <p class="small">A college project.</p>
+            <p class="small tools"><span class="sr-only">Made with: </span>PHP, MySQL, JavaScript</p>
+            <div class="item-links"><button class="btn btn-ink js-only" type="button" data-details="musclemap">View details<span class="sr-only"> of Muscle Map</span></button><a class="link" href="https://github.com/Anshukun888/Workout-saas" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code<span class="sr-only"> (opens in a new tab)</span></a></div>
+          </div>
+        </li>
+        <li class="item" id="project-bmw" data-cat="data">
+          <div class="item-pic"><img src="assets/work/bmw-overview-full.webp" srcset="assets/work/bmw-overview-720.webp 720w, assets/work/bmw-overview-full.webp 1318w" sizes="(min-width: 768px) 46vw, 92vw" width="1318" height="734" alt="BMW sales dashboard with the electric share trend, units sold and revenue by region" loading="lazy" decoding="async"></div>
+          <div class="item-text">
+            <p class="tag">Data</p>
+            <h3>BMW Global Sales Analysis</h3>
+            <p class="item-one">Shows how the electric share of car sales grew from about 2% to 19% between 2018 and 2025.</p>
+            <p class="small">My own study project with public data from Kaggle. BMW did not hire me.</p>
+            <p class="small tools"><span class="sr-only">Made with: </span>Excel, Power BI, DAX</p>
+            <div class="item-links"><button class="btn btn-ink js-only" type="button" data-details="bmw">View details<span class="sr-only"> of BMW Global Sales Analysis</span></button><a class="link" href="https://github.com/Anshukun888/bmw-sales-analysis" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code and files<span class="sr-only"> (opens in a new tab)</span></a></div>
+          </div>
+        </li>
+        <li class="item" id="project-gamehatch" data-cat="web">
+          <div class="item-pic"><img src="assets/work/gamehatch-home-full.webp" srcset="assets/work/gamehatch-home-720.webp 720w, assets/work/gamehatch-home-full.webp 1400w" sizes="(min-width: 768px) 46vw, 92vw" width="1400" height="875" alt="GameHatch home page, dark red with a glowing title and an Explore games button" loading="lazy" decoding="async"></div>
+          <div class="item-text">
+            <p class="tag">Website</p>
+            <h3>GameHatch</h3>
+            <p class="item-one">A game catalogue you can browse on a phone or a computer.</p>
+            <p class="small">A front-end design project.</p>
+            <p class="small tools"><span class="sr-only">Made with: </span>HTML, CSS, JavaScript, Bootstrap</p>
+            <div class="item-links"><button class="btn btn-ink js-only" type="button" data-details="gamehatch">View details<span class="sr-only"> of GameHatch</span></button></div>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section class="services" id="services" aria-labelledby="services-title">
@@ -196,7 +221,7 @@
           <div class="cubes-text">
             <h2 id="services-title">Two things I can do for you</h2>
             <p class="lead">The same blocks can be a website or a chart. Press a button to see them change.</p>
-            <div class="switch js-only" role="group" aria-label="What the cubes show" hidden>
+            <div class="switch js-only wait" role="group" aria-label="What the cubes show">
                 <button type="button" data-shape="web" aria-pressed="false">Websites and apps</button>
                 <button type="button" data-shape="chart" aria-pressed="false">Data and dashboards</button>
             </div>
