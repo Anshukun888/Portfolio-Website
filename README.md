@@ -1,20 +1,30 @@
-# Portfolio-Website 
-Hi, I'm Anshu Kunwar 👋
+# anshukunwar.com.np
 
-Welcome to my Data Analytics portfolio!
+The website of Anshu Kunwar. I build websites and web apps, and I turn business data into dashboards.
 
-I'm a Data Analyst passionate about turning data into actionable insights. I work with Excel, Python, SQL, PowerBI and other analytics tools to help organizations make data-driven decisions.
+Plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves this folder as it is.
 
-🔹 What You’ll Find Here
+## Preview
 
-Projects: Real-world analytics projects showcasing data cleaning, visualization, and insights.
+```
+python -m http.server 8000
+```
 
-Portfolio Website: Interactive demos and dashboards.
+Open http://localhost:8000. Opening `index.html` with a double-click does not work, because browsers do not load modules from a file.
 
-Skills: Python, SQL, Excel, Power BI, and more.
+## Where things are
 
-🌱 My Goals
+| Path | What |
+|---|---|
+| `index.html` | All text and projects |
+| `css/site.css` | All styles |
+| `js/main.js` | Menu, project slider, contact form |
+| `js/hero.js` | The 3D scene |
+| `data/orders.json` | Numbers for the 3D chart |
+| `assets/` | Pictures and fonts |
+| `vendor/` | Three.js 0.185 |
+| `DESIGN.md` | Colours, type and rules |
 
-Continuously learning and building projects that help me grow as a data professional and contribute to data-driven decision-making.
+## Contact form
 
-Feel free to explore my work and reach out if you want to connect!
+Messages go through [Web3Forms](https://web3forms.com). The access key is in `index.html`, in the field `access_key`. It is meant to be public.

@@ -1,398 +1,451 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anshu Kunwar | Data Analyst Portfolio</title>
-    <link rel="shortcut icon" href="logo.ico" type="image/x-icon">
-    <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anshu Kunwar | Websites, web apps and dashboards</title>
+  <meta name="description" content="I'm Anshu Kunwar, a freelancer in Nepal. I build websites and web apps, and I turn business data into dashboards. See my work and send me a message.">
+  <link rel="canonical" href="https://anshukunwar.com.np/">
+  <meta name="theme-color" content="#FFC629">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anshukunwar.com.np/">
+  <meta property="og:title" content="Anshu Kunwar | Websites, web apps and dashboards">
+  <meta property="og:description" content="I build websites, apps and dashboards for your business. You work directly with me, from the first message to launch.">
+  <meta property="og:image" content="https://anshukunwar.com.np/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anshu Kunwar. Websites and web apps, data and dashboards.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="preload" href="assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="js/main.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Anshu Kunwar","url":"https://anshukunwar.com.np/","image":"https://anshukunwar.com.np/assets/share.jpg","email":"mailto:anshukun777@gmail.com","jobTitle":"Freelance web developer and data analyst","address":{"@type":"PostalAddress","addressLocality":"Hetauda","addressCountry":"NP"},"affiliation":{"@type":"CollegeOrUniversity","name":"Hetauda School of Management and Social Sciences, Tribhuvan University"},"knowsAbout":["Websites","Web apps","Django","Power BI","Dashboards","SQL"],"sameAs":["https://github.com/Anshukun888","https://www.linkedin.com/in/anshu-kunwar02/"]}</script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="#home" class="logo">Anshu Kunwar</a>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#experience">Experience</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#showcase">Showcase</a>
-                <a href="#awards">Awards</a>
-                <a href="#cta">Hire Me</a>
-            </div>
-            <button class="hamburger" aria-label="Toggle menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
+  <svg hidden aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 2H3.55C2.7 2 2 2.68 2 3.52v16.96C2 21.32 2.7 22 3.55 22h16.9c.85 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.3 2 20.45 2ZM8 18.75H5V9.6h3v9.15ZM6.5 8.35a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48Zm12.25 10.4h-3V14.3c0-1.06-.02-2.43-1.48-2.43-1.48 0-1.7 1.16-1.7 2.35v4.53h-3V9.6h2.87v1.25h.04c.4-.76 1.38-1.56 2.84-1.56 3.03 0 3.6 2 3.6 4.59v4.87Z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m9 4 8 8-8 8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 2.5h8l5 5v14H6zM13.5 3v5H19M9 13h7M9 17h7"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="name" href="#home">Anshu Kunwar</a>
+      <nav class="head-nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a class="btn btn-ink" href="#contact">Message me</a>
+      </nav>
+      <button class="icon-btn menu-btn js-only" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+    </div>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu-head"><span class="name">Anshu Kunwar</span><button class="icon-btn" type="button" data-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <nav aria-label="Phone menu">
+      <a href="#services">Services</a>
+      <a href="#projects">Work</a>
+      <a href="#about">About</a>
+      <a class="btn btn-ink" href="#contact">Message me</a>
     </nav>
+  </dialog>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="slide-up">Data Analyst</h1>
-                <p class="slide-up delay-1">Transforming raw data into meaningful business insights</p>
-                <a href="#about" class="btn slide-up delay-2">Explore My Work <i class="fas fa-arrow-down"></i></a>
-            </div>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1 id="hero-title">I build websites, apps and dashboards for your business.</h1>
+          <p class="lead">I'm Anshu Kunwar, a freelancer in Nepal. You work directly with me, from the first message to launch.</p>
+          <div class="btn-row">
+            <a class="btn btn-ink" href="#projects">See my work</a>
+            <a class="btn btn-line" href="#contact">Message me</a>
+          </div>
         </div>
+      </div>
+      <div class="hero-scene">
+        <div class="stage" id="stage">
+          <noscript><img src="assets/hero-still.webp" width="1400" height="900" alt=""></noscript>
+          <p class="tip" id="tip" aria-hidden="true" hidden><span></span><strong></strong></p>
+        </div>
+        <p class="sr-only">A picture made of small cubes that form two shapes. The first is a website with a heading, a picture, three cards and a button. The second is a bar chart of delivered orders per month in 6 Brazilian states, from January 2017 to August 2018. Orders grow in every state. The tallest bar is São Paulo in August 2018, with 3,164 orders.</p>
+        <div class="scene-controls">
+          <div class="switch js-only" role="group" aria-label="What the cubes show" hidden>
+            <button type="button" data-shape="web" aria-pressed="false">Websites and apps</button>
+            <button type="button" data-shape="chart" aria-pressed="false">Data and dashboards</button>
+          </div>
+          <p class="scene-note" id="scene-note"><a href="#project-olist">Real data: delivered orders per month, from my Olist project</a></p>
+        </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <div class="about-content">
-                <div class="profile-container">
-                    <img src="assests/hero.jpg" alt="Anshu Kunwar" class="profile-img">
-                </div>
-                <div class="bio">
-                    <h2>About Me</h2>
-                    <p class="bio-lead">I turn complex data into clear stories that drive decisions.</p>
-                    <p>I'm a data analyst with hands-on experience in cleaning, analyzing, and visualizing datasets—and 
-                        in communicating findings so stakeholders can act on them. I combine Python, SQL, and tools like Power BI
-                         and Excel to deliver reports and dashboards that improve clarity and outcomes.</p>
-                   
-                    <div class="social">
-                        <a href="https://github.com/Anshukun888" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/anshu-kunwar02/" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="/resume/Anshu_Kunwar_Data_Analyst_Resume.pdf" title="Resume"><i class="fas fa-file-pdf"></i> Resume</a>
-                    </div>
-                </div>
-            </div>
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="wrap"><h2 id="services-title">Two things I can do for you</h2></div>
+      <div class="halves">
+        <div class="half half-web">
+          <div class="half-pic"><img src="assets/work/leakguard-landing-full.webp" srcset="assets/work/leakguard-landing-720.webp 720w, assets/work/leakguard-landing-full.webp 1400w" sizes="(min-width: 768px) 46vw, 94vw" width="1400" height="875" alt="Home page of LeakGuard, a web app I built" loading="lazy" decoding="async"></div>
+          <div class="half-text">
+            <h3>Websites and web apps</h3>
+            <p>A business website, a landing page, or a web app where your customers log in and get things done.</p>
+            <ul class="plain">
+              <li>Works well on phones, where many people will open it</li>
+              <li>Logins, dashboards, reminders and admin pages when you need them</li>
+              <li>I put it online and show you how to use it</li>
+            </ul>
+            <a class="btn btn-ink" href="#contact" data-need="Website or web app">Ask about a website or app</a>
+          </div>
         </div>
+        <div class="half half-data">
+          <div class="half-pic"><img src="assets/work/olist-overview-full.webp" srcset="assets/work/olist-overview-720.webp 720w, assets/work/olist-overview-full.webp 1332w" sizes="(min-width: 768px) 46vw, 94vw" width="1332" height="741" alt="Sales dashboard I built in Power BI" loading="lazy" decoding="async"></div>
+          <div class="half-text">
+            <h3>Data and dashboards</h3>
+            <p>Sales, stock or customers in Excel files that nobody wants to open? I clean them, find what they say, and show it on one screen.</p>
+            <ul class="plain">
+              <li>Messy Excel files cleaned and put in order</li>
+              <li>The answers in plain words, with the numbers behind them</li>
+              <li>A Power BI dashboard you can use yourself</li>
+            </ul>
+            <a class="btn btn-ink" href="#contact" data-need="Dashboard or data work">Ask about a dashboard</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap both">
+        <p class="both-line">Need both? I can build your app and the dashboard that shows how it is doing.</p>
+        <p>Tell me what you need and I will send you a price before any work starts.</p>
+      </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-            <div class="experience-timeline">
-
-                <div class="experience-item">
-                    <div class="experience-date">2025-Present</div>
-                    <div class="experience-content">
-                        <h3>Junior Data Analyst (Self Projects)</h3>
-                        <p class="company">Data Analytics Practice</p>
-                        <ul>
-                            <li>Completed Harvard CS50 Python and HackerRank Python certifications.</li>
-                            <li>Built end-to-end analytics projects using SQL, Excel, and Power BI.</li>
-                            <li>Performed data cleaning, EDA, and KPI reporting on real-world datasets.</li>
-                            <li>Created dashboards and business insights for decision-making.</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="experience-item">
-                    <div class="experience-date">2024</div>
-                    <div class="experience-content">
-                        <h3>Hackathon Winner — Smart College</h3>
-                        <p class="company">College Competition</p>
-                        <ul>
-                            <li>Developed "Smart Catten," a food-ordering system for classrooms, with a full-stack web solution.</li>
-                            <li>Presented to judges and faculty; awarded <strong>Best Creative Idea</strong> for the campus solution.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="experience-item">
-                    <div class="experience-date">Sep 2023 – Oct 2024</div>
-                    <div class="experience-content">
-                        <h3>Student Support Officer</h3>
-                        <p class="company">Maven Consulting Group</p>
-                        <ul>
-                            <li>Managed and maintained student data records in Excel, ensuring accurate organization, updates, and documentation tracking.</li>
-                            <li>Handled email communication for student applications, coordinating responses between internal team members.</li>
-                            <li>Collaborated with team members to support application processing and resolve documentation or status-related issues.</li>
-                            <li>Supported branch-level operations by organizing and tracking student application workflows in structured folders and spreadsheets.</li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
+    <section class="work" id="projects" aria-labelledby="work-title">
+      <div class="wrap work-head">
+        <div>
+          <h2 id="work-title">My work</h2>
+          <p>Five projects I built myself, for college and on my own.</p>
         </div>
+        <div class="filters js-only" role="group" aria-label="Show">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="web" aria-pressed="false">Websites and apps</button>
+          <button type="button" data-filter="data" aria-pressed="false">Data</button>
+        </div>
+      </div>
+      <div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="Projects">
+        <div class="track" id="track" tabindex="0" role="group" aria-label="Projects. Use the left and right arrow keys.">
+        <ul class="rail">
+          <li class="slide" id="project-leakguard" data-cat="web" data-name="LeakGuard">
+            <article class="slide-card">
+              <div class="slide-media media-leakguard"><img src="assets/work/leakguard-dashboard-full.webp" srcset="assets/work/leakguard-dashboard-720.webp 720w, assets/work/leakguard-dashboard-full.webp 1400w" sizes="(min-width: 1024px) 52vw, 88vw" width="1400" height="875" alt="LeakGuard dashboard with a timeline of free trials and the amount you could be charged in the next 7 days" loading="lazy" decoding="async"><div class="phone"><img src="assets/work/leakguard-phone-full.webp" srcset="assets/work/leakguard-phone-320.webp 320w, assets/work/leakguard-phone-full.webp 600w" sizes="160px" width="600" height="1298" alt="" loading="lazy" decoding="async"></div></div>
+              <div class="slide-text">
+                <p class="tag">Web app</p>
+                <h3>LeakGuard</h3>
+                <p class="slide-one">Reminds you before a free trial ends, so you are not charged by surprise.</p>
+                <p class="small">My newest project, 2026. It is live, so you can open it and try it.</p>
+                <p class="small tools"><span class="sr-only">Made with: </span>Python, Django, SQLite, JavaScript, web push</p>
+                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="leakguard">View details<span class="sr-only"> of LeakGuard</span></button><a class="link" href="https://leakguard.pythonanywhere.com" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg>Open LeakGuard<span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="https://github.com/Anshukun888/leakguard" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code<span class="sr-only"> (opens in a new tab)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="slide" id="project-olist" data-cat="data" data-name="Olist E-commerce Analysis">
+            <article class="slide-card">
+              <div class="slide-media media-olist"><img src="assets/work/olist-overview-full.webp" srcset="assets/work/olist-overview-720.webp 720w, assets/work/olist-overview-full.webp 1332w" sizes="(min-width: 1024px) 52vw, 88vw" width="1332" height="741" alt="Olist dashboard with total revenue of 15.42M, 96K orders, monthly trends and a map of Brazil" loading="lazy" decoding="async"></div>
+              <div class="slide-text">
+                <p class="tag">Data</p>
+                <h3>Olist <span class="nowrap">E-commerce</span> Analysis</h3>
+                <p class="slide-one">Shows an online marketplace where its sales come from, and that only about 3% of customers ever bought again.</p>
+                <p class="small">My own study project with public data from Kaggle. Olist did not hire me.</p>
+                <p class="small tools"><span class="sr-only">Made with: </span>Excel, MySQL, Power BI, DAX</p>
+                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="olist">View details<span class="sr-only"> of Olist E-commerce Analysis</span></button><a class="link" href="https://github.com/Anshukun888/olist-ecommerce-analysis" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code and files<span class="sr-only"> (opens in a new tab)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="slide" id="project-musclemap" data-cat="web" data-name="Muscle Map">
+            <article class="slide-card">
+              <div class="slide-media media-musclemap"><img src="assets/work/musclemap-heatmap-full.webp" srcset="assets/work/musclemap-heatmap-720.webp 720w, assets/work/musclemap-heatmap-full.webp 1400w" sizes="(min-width: 1024px) 52vw, 88vw" width="1400" height="941" alt="Muscle Map page with active workouts and a body drawing where the muscles trained most are dark red" loading="lazy" decoding="async"></div>
+              <div class="slide-text">
+                <p class="tag">Web app</p>
+                <h3>Muscle Map</h3>
+                <p class="slide-one">Plan your workouts, log them, and see which muscles you train most.</p>
+                <p class="small">A college project.</p>
+                <p class="small tools"><span class="sr-only">Made with: </span>PHP, MySQL, JavaScript</p>
+                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="musclemap">View details<span class="sr-only"> of Muscle Map</span></button><a class="link" href="https://github.com/Anshukun888/Workout-saas" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code<span class="sr-only"> (opens in a new tab)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="slide" id="project-bmw" data-cat="data" data-name="BMW Global Sales Analysis">
+            <article class="slide-card">
+              <div class="slide-media media-bmw"><img src="assets/work/bmw-overview-full.webp" srcset="assets/work/bmw-overview-720.webp 720w, assets/work/bmw-overview-full.webp 1318w" sizes="(min-width: 1024px) 52vw, 88vw" width="1318" height="734" alt="BMW sales dashboard with the electric share trend, units sold and revenue by region" loading="lazy" decoding="async"></div>
+              <div class="slide-text">
+                <p class="tag">Data</p>
+                <h3>BMW Global Sales Analysis</h3>
+                <p class="slide-one">Shows how the electric share of car sales grew from about 2% to 19% between 2018 and 2025.</p>
+                <p class="small">My own study project with public data from Kaggle. BMW did not hire me.</p>
+                <p class="small tools"><span class="sr-only">Made with: </span>Excel, Power BI, DAX</p>
+                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="bmw">View details<span class="sr-only"> of BMW Global Sales Analysis</span></button><a class="link" href="https://github.com/Anshukun888/bmw-sales-analysis" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code and files<span class="sr-only"> (opens in a new tab)</span></a></div>
+              </div>
+            </article>
+          </li>
+          <li class="slide" id="project-gamehatch" data-cat="web" data-name="GameHatch">
+            <article class="slide-card">
+              <div class="slide-media media-gamehatch"><img src="assets/work/gamehatch-home-full.webp" srcset="assets/work/gamehatch-home-720.webp 720w, assets/work/gamehatch-home-full.webp 1400w" sizes="(min-width: 1024px) 52vw, 88vw" width="1400" height="875" alt="GameHatch home page, dark red with a glowing title and an Explore games button" loading="lazy" decoding="async"></div>
+              <div class="slide-text">
+                <p class="tag">Website</p>
+                <h3>GameHatch</h3>
+                <p class="slide-one">A game catalogue you can browse on a phone or a computer.</p>
+                <p class="small">A front-end design project.</p>
+                <p class="small tools"><span class="sr-only">Made with: </span>HTML, CSS, JavaScript, Bootstrap</p>
+                <div class="slide-links"><button class="btn btn-ink js-only" type="button" data-details="gamehatch">View details<span class="sr-only"> of GameHatch</span></button></div>
+              </div>
+            </article>
+          </li>
+        </ul>
+        </div>
+        <div class="wrap slider-bar js-only">
+          <button class="icon-btn" type="button" id="prev" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+          <button class="icon-btn" type="button" id="next" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+          <div class="jump" role="group" aria-label="Go to project">
+            <button type="button" data-jump="leakguard" data-cat="web">LeakGuard</button>
+            <button type="button" data-jump="olist" data-cat="data">Olist</button>
+            <button type="button" data-jump="musclemap" data-cat="web">Muscle Map</button>
+            <button type="button" data-jump="bmw" data-cat="data">BMW</button>
+            <button type="button" data-jump="gamehatch" data-cat="web">GameHatch</button>
+          </div>
+        </div>
+        <p class="sr-only" id="slide-status" aria-live="polite"></p>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <i class="fas fa-database"></i>
-                    <h3>Data Processing</h3>
-                    <p>Python, Pandas, Excel, SQL</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fas fa-chart-bar"></i>
-                    <h3>Data Visualization</h3>
-                    <p>Power BI, Matplotlib, Charts & Dashboards</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fas fa-calculator"></i>
-                    <h3>Analytics</h3>
-                    <p>Statistics, Data Cleaning, Reporting</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-html5"></i>
-                    <h3>Basic Frontend</h3>
-                    <p>HTML, CSS, JavaScript</p>
-                </div>
-            </div>
-        </div>
+    <section class="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title">How a project with me goes</h2>
+        <ol class="steps">
+          <li><div class="stack" aria-hidden="true"><i></i></div><h3>1. You tell me what you need</h3><p>A few sentences are enough. I ask about the rest.</p></li>
+          <li><div class="stack" aria-hidden="true"><i></i><i></i></div><h3>2. I send a plan, a price and a date</h3><p>Work starts after you say yes.</p></li>
+          <li><div class="stack" aria-hidden="true"><i></i><i></i><i></i></div><h3>3. I build, and you watch</h3><p>You see progress on a private link and tell me what to change.</p></li>
+          <li><div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>4. We launch</h3><p>I show you how to use it.</p></li>
+        </ol>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-
-                <div class="project-card project-card--data">
-                <div class="project-img-wrap logo-img-wrap">
-                    <img src="/assests/olist.png" alt="Olist E-commerce Sales Analysis">
-                </div>
-                    <div class="project-info">
-                        <h3>Olist E-commerce Sales Analysis</h3>
-                        <p class="project-problem"><strong>Problem:</strong>Large e-commerce dataset was unstructured and difficult to analyze for business insights.</p>
-                        <p class="project-solution"><strong>Solution:</strong>Built end-to-end analytics pipeline using Excel, MySQL, and Power BI for cleaning, modeling, and visualization.</p>
-                        <p class="project-meta"><strong>Tools:</strong>  Excel, MySQL, Power BI, DAX · <strong>Impact:</strong>Revenue trends, customer behavior, and product performance insights.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/Anshukun888/olist-ecommerce-analysis" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card project-card--data">
-                    <div class="project-img-wrap logo-img-wrap">
-                        <img src="/assests/BMW.svg.png" alt="BMW-Sales-Analysis">
-                    </div>
-                    <div class="project-info">
-                        <h3>Sales Data Analysis</h3>
-                        <p class="project-problem"><strong>Problem:</strong>  Sales performance across regions and models needed deeper analysis.</p>
-                        <p class="project-solution"><strong>Solution:</strong> End-to-end analysis with interactive dashboards and clear KPIs for performance and trends.</p>
-                        <p class="project-meta"><strong>Tools:</strong>  Excel, Power BI, DAX · <strong>Impact:</strong> Data-driven insights for business decisions.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/Anshukun888/bmw-sales-analysis" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img-wrap">
-                        <img src="assests/Muscle map.png" alt="Workout Tracker SAAS">
-                    </div>
-                    <div class="project-info">
-                        <h3>Workout Tracker SAAS</h3>
-                        <p class="project-problem"><strong>Problem:</strong> Users needed a simple way to track workouts and see progress over time.</p>
-                        <p class="project-solution"><strong>Solution:</strong> Full-stack SaaS app for logging workouts, visualizing progress, and viewing personalized data insights.</p>
-                        <p class="project-meta"><strong>Tools:</strong> Full-stack (frontend + backend) · <strong>Impact:</strong> Demonstrates data visualization and user-centric product thinking.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/Anshukun888/Workout-saas" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img-wrap logo-img-wrap">
-                        <img src="assests/game.jpg" alt="GameHatch">
-                    </div>
-                    <div class="project-info">
-                        <h3>GameHatch</h3>
-                        <p class="project-problem"><strong>Problem:</strong> Gamers needed a clear place to discover and download PC games.</p>
-                        <p class="project-solution"><strong>Solution:</strong> Interactive PC game download platform with discovery and community features.</p>
-                        <p class="project-meta"><strong>Tools:</strong> Frontend (HTML, CSS, JS) · <strong>Impact:</strong> Shows UI/UX and project delivery skills.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/notAnshu1/Game-Hatch" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://gamehatch.netlify.app/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        </div>
-                    </div>
-                </div>
-
-
-            </div>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="portrait"><img src="assets/anshu-full.webp" srcset="assets/anshu-320.webp 320w, assets/anshu-full.webp 541w" sizes="(min-width: 768px) 40vw, 100vw" width="541" height="756" alt="Anshu Kunwar in a dark jacket and shirt" loading="lazy" decoding="async"></div>
+        <div class="about-text">
+          <h2 id="about-title">One person for both jobs</h2>
+          <p class="lead">I'm Anshu, from Hetauda in Nepal. I build websites and web apps, and I turn business data into dashboards.</p>
+          <p>I work alone. The person who answers your message is the person who writes the code and cleans the Excel file.</p>
+          <p>LeakGuard shows why I like doing both. I built the app, and I also built the analytics page that shows how the app is doing.</p>
+          <p>I take freelance work on websites, web apps and dashboards. I am also open to remote roles.</p>
+          <p><a class="link" href="/resume/Anshu_Kunwar_Data_Analyst_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>Resume (data analyst)</a></p>
         </div>
+        <div class="facts">
+          <div class="skills" id="skills">
+            <h3>What I work with</h3>
+            <dl>
+              <div><dt>Web</dt><dd>Python, Django, PHP, JavaScript, HTML, CSS, MySQL</dd></div>
+              <div><dt>Data</dt><dd>SQL, Excel and <span class="nowrap">Power BI</span> (Olist, BMW), pandas</dd></div>
+            </dl>
+          </div>
+          <div class="experience" id="experience">
+            <h3>Experience</h3>
+            <h4>Independent web and data projects</h4>
+            <p class="small">2025 to present</p>
+            <h4>Student Support Officer, Maven Consulting Group</h4>
+            <p class="small">September 2023 to October 2024</p>
+            <ul class="plain">
+              <li>Kept student records in Excel correct and up to date</li>
+              <li>Handled the emails between applicants and the team</li>
+              <li>Organised applications in shared sheets and folders, so the team could follow each one</li>
+            </ul>
+          </div>
+          <div class="education">
+            <h3>Education</h3>
+            <h4>Bachelor of Information Management (BIM)</h4>
+            <p>Hetauda School of Management and Social Sciences, Tribhuvan University</p>
+            <p class="small">2023 to present</p>
+          </div>
+        </div>
+      </div>
     </section>
-<!-- Data Projects / Dashboard Showcase -->
-<section id="showcase" class="section showcase-section">
-    <div class="container">
-        <h2 class="section-title">Data & Dashboard Showcase</h2>
-        <p class="section-subtitle">A look at the dashboards and analytics work from my projects.</p>
-        <div class="showcase-grid">
 
-            <div class="showcase-card showcase-kpi">
-                <div class="showcase-card-inner">
-                    <span class="showcase-label">Total Orders Analyzed</span>
-                    <span class="showcase-value">96+</span>
-                    <span class="showcase-desc">Olist E-commerce Dataset</span>
-                </div>
-            </div>
-            <div class="showcase-card showcase-kpi">
-                <div class="showcase-card-inner">
-                    <span class="showcase-label">BMW Sales Records</span>
-                    <span class="showcase-value">3,000+</span>
-                    <span class="showcase-desc">2018 – 2025 Global Data</span>
-                </div>
-            </div>
-            <div class="showcase-card showcase-kpi">
-                <div class="showcase-card-inner">
-                    <span class="showcase-label">BEV Adoption Driver</span>
-                    <span class="showcase-value">Fuel Price</span>
-                    <span class="showcase-desc">Key insight from BMW Analysis</span>
-                </div>
-            </div>
-            <div class="showcase-card showcase-kpi">
-                <div class="showcase-card-inner">
-                    <span class="showcase-label">Growth Potential Found</span>
-                    <span class="showcase-value">20%+</span>
-                    <span class="showcase-desc">3 underperforming markets</span>
-                </div>
-            </div>
-            <div class="showcase-card showcase-chart showcase-img-card">
-                <div class="showcase-card-inner" style="padding: 0; position: relative; overflow: hidden;">
-                    <img src="/assests/Executive Overview.png" alt="Olist Dashboard">
-                    <div class="showcase-overlay">
-                        <span class="showcase-tag">Olist E-commerce</span>
-                        <a href="https://github.com/Anshukun888/olist-ecommerce-analysis" target="_blank" rel="noopener" class="showcase-link">
-                            <i class="fab fa-github"></i> View Project
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="showcase-card showcase-chart showcase-img-card">
-                <div class="showcase-card-inner" style="padding: 0; position: relative; overflow: hidden;">
-                    <img src="/assests/overview_page.png" alt="BMW Dashboard">
-                    <div class="showcase-overlay">
-                        <span class="showcase-tag">BMW Sales Analysis</span>
-                        <a href="https://github.com/Anshukun888/bmw-sales-analysis" target="_blank" rel="noopener" class="showcase-link">
-                            <i class="fab fa-github"></i> View Project
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="showcase-card showcase-chart showcase-img-card">
-                <div class="showcase-card-inner" style="padding: 0; position: relative; overflow: hidden;">
-                    <img src="/assests/Customer Behavior.png" alt="Dashboard 3">
-                    <div class="showcase-overlay">
-                        <span class="showcase-tag">Olist E-commerce</span>
-                        <a href="https://github.com/Anshukun888/olist-ecommerce-analysis" target="_blank" rel="noopener" class="showcase-link">
-                            <i class="fab fa-github"></i> View Project
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="showcase-card showcase-chart showcase-img-card">
-                <div class="showcase-card-inner" style="padding: 0; position: relative; overflow: hidden;">
-                    <img src="/assests/top_models_page.png" alt="Dashboard 4">
-                    <div class="showcase-overlay">
-                        <span class="showcase-tag">BMW Sales Analysis</span>
-                        <a href="https://github.com/Anshukun888/bmw-sales-analysis" target="_blank" rel="noopener" class="showcase-link">
-                            <i class="fab fa-github"></i> View Project
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <section class="awards" id="awards" aria-labelledby="awards-title">
+      <div class="wrap">
+        <h2 id="awards-title">Certificates and a first place</h2>
+        <ul>
+          <li class="has-pic">
+            <img src="assets/cs50-certificate-full.webp" srcset="assets/cs50-certificate-480.webp 480w, assets/cs50-certificate-full.webp 1100w" sizes="120px" width="1100" height="850" alt="CS50 certificate of Anshu Kunwar from Harvard University" loading="lazy" decoding="async">
+            <div><h3>CS50 Python, Harvard University</h3><p>2026</p><a class="link" href="https://certificates.cs50.io/475f5efb-502a-4306-b45f-3c6fb5b0730c.png?size=letter" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg>See the CS50 certificate<span class="sr-only"> (opens in a new tab)</span></a></div>
+          </li>
+          <li><h3>HackerRank Python</h3><p>2025</p><a class="link" href="https://www.hackerrank.com/certificates/iframe/a636ab60d57e" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg>Check the HackerRank certificate<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><h3>1st place, college hackathon</h3><p>2024. "Best Creative Idea" for Smart Canteen, a system for ordering food from the classroom.</p></li>
+        </ul>
+      </div>
+    </section>
 
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-side">
+          <h2 id="contact-title">Tell me what you need</h2>
+          <div class="who"><img src="assets/anshu-face-full.webp" srcset="assets/anshu-face-160.webp 160w, assets/anshu-face-full.webp 320w" sizes="88px" width="320" height="320" alt="Anshu Kunwar" loading="lazy" decoding="async"><p>Your message comes straight to me, and I will reply to your email.</p></div>
+          <ul class="ways">
+            <li><a class="mail" href="mailto:anshukun777@gmail.com">anshukun777@gmail.com</a><button class="copy js-only" type="button" data-copy="anshukun777@gmail.com">Copy email</button></li>
+            <li><a class="link" href="https://www.linkedin.com/in/anshu-kunwar02/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="link" href="https://github.com/Anshukun888" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
         </div>
+        <form class="form" id="form" action="https://api.web3forms.com/submit" method="POST">
+          <!-- Paste the access key from https://web3forms.com here. It is meant to be public. -->
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="subject" value="New message from anshukunwar.com.np">
+          <input type="hidden" name="from_name" value="anshukunwar.com.np">
+          <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <p class="error" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <p class="error" id="e-email"></p>
+          </div>
+          <div class="field wide">
+            <label for="f-need">What do you need?</label>
+            <select id="f-need" name="need" required aria-describedby="e-need">
+              <option value="">Choose one</option>
+              <option>Website or web app</option>
+              <option>Dashboard or data work</option>
+              <option>Both</option>
+              <option>Job offer</option>
+              <option>Something else</option>
+            </select>
+            <p class="error" id="e-need"></p>
+          </div>
+          <div class="field wide">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea>
+            <p class="error" id="e-message"></p>
+          </div>
+          <div class="wide send">
+            <button class="btn btn-ink" type="submit">Send message</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>© 2026 Anshu Kunwar, Hetauda, Nepal</p>
+      <p><a href="#home">Back to top</a></p>
     </div>
-</section>
+  </footer>
 
-<!-- Awards Section -->
-<section id="awards" class="section">
-    <div class="container">
-        <h2 class="section-title">Awards & Certifications</h2>
-        <div class="awards-grid">
-
-            <div class="certificate-card">
-                <img src="https://certificates.cs50.io/475f5efb-502a-4306-b45f-3c6fb5b0730c.png?size=letter" alt="Harvard CS50 Python Certificate">
-                <div class="certificate-info">
-                    <h3>Harvard CS50 Python Certificate</h3>
-                    <p>Issued by Harvard University (CS50) · 2026</p>
-                    <a href="https://certificates.cs50.io/475f5efb-502a-4306-b45f-3c6fb5b0730c.png?size=letter" target="_blank" rel="noopener">View Certificate</a>
-                </div>
-            </div>
-
-            <div class="award-card">
-                <div class="award-icon"><i class="fas fa-certificate"></i></div>
-                <div class="award-content">
-                    <h3>HackerRank Python Certification</h3>
-                    <p class="award-date">2025</p>
-                    <p>Certified Python programmer with problem-solving skills</p>
-                    <a href="https://www.hackerrank.com/certificates/iframe/a636ab60d57e" target="_blank" rel="noopener" class="btn-verify">Verify Credential</a>
-                </div>
-            </div>
-
-            <div class="award-card">
-                <div class="award-icon"><i class="fas fa-trophy"></i></div>
-                <div class="award-content">
-                    <h3>1st Place — College Hackathon</h3>
-                    <p class="award-date">2024</p>
-                    <p>Won "Best Creative Idea" for Smart Cateen</p>
-                </div>
-            </div>
-
-        </div>
+  <dialog class="details" id="details-leakguard" aria-labelledby="details-leakguard-title">
+    <div class="details-head">
+      <h2 id="details-leakguard-title">LeakGuard</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close details"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
     </div>
-</section>
-
-    <!-- CTA Section -->
-    <section id="cta" class="section cta-section">
-        <div class="container">
-            <div class="cta-content">
-                <h2 class="cta-title">Open to Opportunities</h2>
-                <p class="cta-text">I'm actively looking for <strong>internships</strong>, <strong>remote roles</strong>, and <strong>freelance projects</strong> in data analysis, BI, and analytics. Let's build something data-driven together.</p>
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
-                    <a href="https://github.com/Anshukun888" target="_blank" rel="noopener" class="btn btn-outline">View GitHub</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-        <!-- Footer -->
-    <footer class="footer">
-
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="contact-subtitle">GitHub · Email — reach out for collaborations or opportunities.</p>
-            <div class="contact-content">
-                <div class="info-card">
-                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
-                    <div class="info-details">
-                        <h3>Email</h3>
-                        <a>notzero102@gmail.com</a>
-                    </div>
-                </div>
-                <div class="info-card">
-                    <div class="info-icon"><i class="fab fa-github"></i></div>
-                    <div class="info-details">
-                        <h3>GitHub</h3>
-                        <a href="https://github.com/Anshukun888" target="_blank" rel="noopener">github.com/Anshukun888</a>
-                    </div>
-                </div>
-
-                <div class="info-card">
-                    <div class="info-icon"><i class="fab fa-linkedin"></i></div>
-                    <div class="info-details">
-                        <h3>linkedin</h3>
-                        <a href="https://www.linkedin.com/in/anshu-kunwar02/" target="_blank" rel="noopener">Anshu Kunwar</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-        <div class="container">
-            <div class="footer-bottom">
-                <p>&copy; 2026 Anshu Kunwar. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="scripts/script.js"></script>
+    <div class="details-body" tabindex="0" role="group" aria-label="Details of LeakGuard">
+      <div class="details-words">
+        <div><h3>The problem</h3><p>Free trials are easy to start and easy to forget. Then the first charge arrives.</p></div>
+        <div><h3>What I did</h3><p>I built the whole app alone, as the final project of my BIM degree: the website, the accounts, the reminders and the admin pages.</p><p>You type "Spotify, ends Friday, $11.99" to add a trial. LeakGuard then sends a reminder 3 days before, 1 day before and on the final day, by email and phone alert.</p></div>
+        <div><h3>What it has</h3><ul class="plain"><li>Cancel guides and a catalogue of 28 services</li><li>Installs on a phone or computer like an app</li><li>An admin panel with its own analytics page</li><li>More than 600 automated tests</li><li>It never asks for a bank login</li></ul></div>
+        <div><h3>Made with</h3><p>Python, Django, SQLite, JavaScript, web push</p><p class="small">My newest project, 2026. It is live, so you can open it and try it.</p><p class="details-links"><a class="link" href="https://leakguard.pythonanywhere.com" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg>Open LeakGuard<span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="https://github.com/Anshukun888/leakguard" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code<span class="sr-only"> (opens in a new tab)</span></a></p></div>
+      </div>
+      <div class="details-shots">
+        <figure><img src="assets/work/leakguard-landing-full.webp" srcset="assets/work/leakguard-landing-720.webp 720w, assets/work/leakguard-landing-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="875" alt="LeakGuard home page with the heading Cancel before the charge, not after" loading="lazy" decoding="async"><figcaption>Home page</figcaption></figure>
+        <figure><img src="assets/work/leakguard-dashboard-full.webp" srcset="assets/work/leakguard-dashboard-720.webp 720w, assets/work/leakguard-dashboard-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="875" alt="LeakGuard dashboard with a timeline of trials" loading="lazy" decoding="async"><figcaption>Dashboard (demo data)</figcaption></figure>
+        <figure><img src="assets/work/leakguard-calendar-full.webp" srcset="assets/work/leakguard-calendar-720.webp 720w, assets/work/leakguard-calendar-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="875" alt="Month calendar with trial end dates and reminders" loading="lazy" decoding="async"><figcaption>Calendar (demo data)</figcaption></figure>
+        <figure><img src="assets/work/leakguard-admin-full.webp" srcset="assets/work/leakguard-admin-720.webp 720w, assets/work/leakguard-admin-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="875" alt="Admin analytics page with user numbers and a growth chart" loading="lazy" decoding="async"><figcaption>Admin analytics (demo data, not real users)</figcaption></figure>
+        <figure class="fig-phone"><img src="assets/work/leakguard-phone-full.webp" srcset="assets/work/leakguard-phone-320.webp 320w, assets/work/leakguard-phone-full.webp 600w" sizes="240px" width="600" height="1298" alt="LeakGuard dashboard on a phone" loading="lazy" decoding="async"><figcaption>Dashboard on a phone</figcaption></figure>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="details" id="details-olist" aria-labelledby="details-olist-title">
+    <div class="details-head">
+      <h2 id="details-olist-title">Olist E-commerce Analysis</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close details"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="details-body" tabindex="0" role="group" aria-label="Details of Olist E-commerce Analysis">
+      <div class="details-words">
+        <div><h3>The problem</h3><p>Two years of orders from a Brazilian marketplace were spread over 8 tables. Nobody can read an answer out of that.</p></div>
+        <div><h3>What I did</h3><p>I cleaned the files in Excel, put them in a MySQL database and asked it questions about sales, deliveries and returning customers.</p><p>Then I built a 4-page Power BI dashboard, so anyone can click through the answers.</p></div>
+        <div><h3>What the numbers say</h3><ul class="plain"><li>96,478 delivered orders from 2016 to 2018, worth R$15.42M</li><li>Only about 3% of customers ever bought again</li><li>8.11% of orders arrived late</li><li>São Paulo state placed 42% of the orders</li></ul></div>
+        <div><h3>Made with</h3><p>Excel, MySQL, Power BI, DAX</p><p class="small">My own study project with public data from Kaggle. Olist did not hire me.</p><p class="details-links"><a class="link" href="https://github.com/Anshukun888/olist-ecommerce-analysis" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code and files<span class="sr-only"> (opens in a new tab)</span></a></p></div>
+      </div>
+      <div class="details-shots">
+        <figure><img src="assets/work/olist-overview-full.webp" srcset="assets/work/olist-overview-720.webp 720w, assets/work/olist-overview-full.webp 1332w" sizes="(min-width: 1100px) 980px, 92vw" width="1332" height="741" alt="Overview page with revenue, orders and a map" loading="lazy" decoding="async"><figcaption>Overview</figcaption></figure>
+        <figure><img src="assets/work/olist-revenue-full.webp" srcset="assets/work/olist-revenue-720.webp 720w, assets/work/olist-revenue-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="740" alt="Revenue and product page with top categories and cities" loading="lazy" decoding="async"><figcaption>Revenue and products</figcaption></figure>
+        <figure><img src="assets/work/olist-customers-full.webp" srcset="assets/work/olist-customers-720.webp 720w, assets/work/olist-customers-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="740" alt="Customer page with returning customers and review scores" loading="lazy" decoding="async"><figcaption>Customers</figcaption></figure>
+        <figure><img src="assets/work/olist-delivery-full.webp" srcset="assets/work/olist-delivery-720.webp 720w, assets/work/olist-delivery-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="743" alt="Delivery page with late orders by state" loading="lazy" decoding="async"><figcaption>Deliveries</figcaption></figure>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="details" id="details-musclemap" aria-labelledby="details-musclemap-title">
+    <div class="details-head">
+      <h2 id="details-musclemap-title">Muscle Map</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close details"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="details-body" tabindex="0" role="group" aria-label="Details of Muscle Map">
+      <div class="details-words">
+        <div><h3>The problem</h3><p>A workout list tells you what you did. It does not show which muscles you keep skipping.</p></div>
+        <div><h3>What I did</h3><p>I built a web app with sign up and login, a weekly routine planner and a workout log.</p><p>Each finished workout colours a drawing of the body. The darker the red, the more often you trained that muscle.</p></div>
+        <div><h3>What it has</h3><ul class="plain"><li>A planner for 3 to 7 training days a week</li><li>A log for sets, reps and weight</li><li>A body map and a chart of your history</li></ul></div>
+        <div><h3>Made with</h3><p>PHP, MySQL, JavaScript</p><p class="small">A college project.</p><p class="details-links"><a class="link" href="https://github.com/Anshukun888/Workout-saas" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code<span class="sr-only"> (opens in a new tab)</span></a></p></div>
+      </div>
+      <div class="details-shots">
+        <figure><img src="assets/work/musclemap-heatmap-full.webp" srcset="assets/work/musclemap-heatmap-720.webp 720w, assets/work/musclemap-heatmap-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="941" alt="Track page with the body map" loading="lazy" decoding="async"><figcaption>Body map (demo data)</figcaption></figure>
+        <figure><img src="assets/work/musclemap-routine-full.webp" srcset="assets/work/musclemap-routine-720.webp 720w, assets/work/musclemap-routine-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="941" alt="Routine builder with a card for each day" loading="lazy" decoding="async"><figcaption>Routine planner</figcaption></figure>
+        <figure><img src="assets/work/musclemap-history-full.webp" srcset="assets/work/musclemap-history-720.webp 720w, assets/work/musclemap-history-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="941" alt="History page with a ring chart of muscle groups" loading="lazy" decoding="async"><figcaption>History (demo data)</figcaption></figure>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="details" id="details-bmw" aria-labelledby="details-bmw-title">
+    <div class="details-head">
+      <h2 id="details-bmw-title">BMW Global Sales Analysis</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close details"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="details-body" tabindex="0" role="group" aria-label="Details of BMW Global Sales Analysis">
+      <div class="details-words">
+        <div><h3>The problem</h3><p>More than 3,000 rows of sales from 2018 to 2025, by region and model, with no clear picture of what was changing.</p></div>
+        <div><h3>What I did</h3><p>I cleaned and compared the numbers in Excel, then built a 2-page Power BI dashboard with filters for year, region and model.</p></div>
+        <div><h3>What the numbers say</h3><ul class="plain"><li>The electric share of sales grew from about 2% to 19%</li><li>Units sold rose from 2.77M to 3.36M</li><li>Fuel price and electric share rose together. That is a correlation, so it does not prove that one caused the other</li></ul></div>
+        <div><h3>Made with</h3><p>Excel, Power BI, DAX</p><p class="small">My own study project with public data from Kaggle. BMW did not hire me.</p><p class="details-links"><a class="link" href="https://github.com/Anshukun888/bmw-sales-analysis" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Code and files<span class="sr-only"> (opens in a new tab)</span></a></p></div>
+      </div>
+      <div class="details-shots">
+        <figure><img src="assets/work/bmw-overview-full.webp" srcset="assets/work/bmw-overview-720.webp 720w, assets/work/bmw-overview-full.webp 1318w" sizes="(min-width: 1100px) 980px, 92vw" width="1318" height="734" alt="Overview page with sales, electric share and regions" loading="lazy" decoding="async"><figcaption>Overview</figcaption></figure>
+        <figure><img src="assets/work/bmw-models-full.webp" srcset="assets/work/bmw-models-720.webp 720w, assets/work/bmw-models-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="695" alt="Top models page with sales per model" loading="lazy" decoding="async"><figcaption>Top models</figcaption></figure>
+        <figure><img src="assets/work/bmw-ev-full.webp" srcset="assets/work/bmw-ev-720.webp 720w, assets/work/bmw-ev-full.webp 1275w" sizes="(min-width: 1100px) 980px, 92vw" width="1275" height="665" alt="Excel sheet with electric share by year and region" loading="lazy" decoding="async"><figcaption>Electric share, worked out in Excel</figcaption></figure>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="details" id="details-gamehatch" aria-labelledby="details-gamehatch-title">
+    <div class="details-head">
+      <h2 id="details-gamehatch-title">GameHatch</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close details"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="details-body" tabindex="0" role="group" aria-label="Details of GameHatch">
+      <div class="details-words">
+        <div><h3>The problem</h3><p>I wanted to practise a bold, dark look that still works on a small screen.</p></div>
+        <div><h3>What I did</h3><p>I designed and built the page: the opening screen with moving particles, the game cards, the menu and the footer.</p></div>
+        <div><h3>What it has</h3><ul class="plain"><li>A layout that adapts to phones, tablets and computers</li><li>Its own animations, made with CSS and JavaScript</li></ul></div>
+        <div><h3>Made with</h3><p>HTML, CSS, JavaScript, Bootstrap</p><p class="small">A front-end design project.</p></div>
+      </div>
+      <div class="details-shots">
+        <figure><img src="assets/work/gamehatch-home-full.webp" srcset="assets/work/gamehatch-home-720.webp 720w, assets/work/gamehatch-home-full.webp 1400w" sizes="(min-width: 1100px) 980px, 92vw" width="1400" height="875" alt="GameHatch home page" loading="lazy" decoding="async"><figcaption>Home page</figcaption></figure>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
